@@ -63,20 +63,21 @@
 .ranks li{display:flex;gap:20px;align-items:baseline;padding:20px 0;
   border-bottom:1px solid var(--line)}
 .ranks li:first-child{border-top:1px solid var(--line)}
+/* 圆点贴基线对齐，只随标题首行走；align-self:center 会随说明换行而下移 */
 .ranks .rk{width:11px;height:11px;border:1px solid var(--ink);border-radius:50%;
-  flex:none;align-self:center}
+  flex:none;align-self:baseline;transform:translateY(1px)}
 /* 五项价值不构成严格优先次序，故不上朱砂、不做首项强调 */
 .ranks .rt{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.08em;
-  flex:none;width:6em}
+  flex:none;width:6em;line-height:1.5}
 .ranks .rd{font-size:13px;line-height:2;color:var(--gray)}
-/* 决策三问 */
+/* 决策三问：中文小标 + 灰字补充，不设分隔线 */
 .ask{margin:8px 0 32px}
 .ask p{font-family:var(--serif);font-size:17px;line-height:2;letter-spacing:.06em;
-  color:var(--ink);padding:18px 0 18px 28px;border-left:1px solid var(--line-strong);
-  margin-bottom:0}
-.ask p+p{border-top:1px solid var(--line)}
+  color:var(--ink);padding:14px 0;margin-bottom:0}
 .ask .no{font-family:var(--serif);font-size:12px;color:var(--cinnabar);
   letter-spacing:.2em;margin-right:12px;vertical-align:.08em}
+/* 收束句与三问之间留出呼吸，避免读成第四条 */
+.ask p+p:last-child{margin-top:16px}
 .ask small{display:block;font-family:var(--sans);font-size:11px;color:var(--gray);
   letter-spacing:.1em;margin-top:6px;line-height:1.9}
 
