@@ -855,7 +855,7 @@ try{  /* #u 路由：USER 未到位前 getId() 兜底返回 a0，会先渲染成
   });
 }catch(err){
   document.getElementById('articleBox').innerHTML=
-    '<h1>利率、汇率与情绪</h1><p>页面渲染遇到问题，请返回 <a href="notes.html">思考</a> 列表。</p>';
+    '<h1 style="font-size:22px;letter-spacing:.2em">页面渲染遇到问题</h1><p>请返回 <a href="notes.html">思考</a> 列表，或刷新重试。</p>';
   document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in');});
 }
 
