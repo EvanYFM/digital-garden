@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>关于 · 一份持续修订的操作系统 — 小马</title>
+<title>关于 · 在变化中认真生活 — 小马</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23b3402a'/%3E%3Ctext x='12' y='17.5' font-family='serif' font-size='14' font-weight='700' fill='%23f6f4ee' text-anchor='middle'%3E%E9%A9%AC%3C/text%3E%3C/svg%3E">
-<meta name="description" content="关于——一份持续修订的个人操作系统：人生使命、价值排序、决策算法与修心。">
+<meta name="description" content="小马的数字花园：关于自主生活、独立研究、学习与实践，以及一份持续修订的个人操作系统。">
 <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141412" media="(prefers-color-scheme: dark)">
 <script>(function(){try{var t=localStorage.getItem("theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
@@ -65,7 +65,7 @@
 .ranks li:first-child{border-top:1px solid var(--line)}
 .ranks .rk{width:11px;height:11px;border:1px solid var(--ink);border-radius:50%;
   flex:none;align-self:center}
-.ranks li:first-child .rk{border-color:var(--cinnabar)}
+/* 五项价值不构成严格优先次序，故不上朱砂、不做首项强调 */
 .ranks .rt{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.08em;
   flex:none;width:6em}
 .ranks .rd{font-size:13px;line-height:2;color:var(--gray)}
@@ -86,11 +86,11 @@
 .endmark .sq:hover{background:var(--cinnabar)}
 .endmark .sq.closing{transform:scale(.25);background:var(--cinnabar)}
 
-/* 修心模块里的「观」：行内安静链接，悬停才现朱砂 */
-.jing-mention{color:inherit;text-decoration:none;
+/* 行内安静链接：正文中提及「复盘」「观」时用，悬停才现朱砂 */
+.quiet-link{color:inherit;text-decoration:none;
   border-bottom:1px solid var(--line-strong);padding-bottom:2px;
   transition:border-color .5s var(--ease),color .5s var(--ease)}
-.jing-mention:hover{color:var(--cinnabar);border-color:var(--cinnabar)}
+.quiet-link:hover{color:var(--cinnabar);border-color:var(--cinnabar)}
 
 footer{border-top:1px solid var(--line)}
 .foot-inner{max-width:1180px;margin:0 auto;padding:64px 48px 48px;display:flex;
@@ -161,116 +161,166 @@ footer{border-top:1px solid var(--line)}
   <!-- 左目录 -->
   <aside class="toc">
     <div class="toc-inner">
-      <a href="#s1" data-spy="s1"><span class="no">一</span>人生使命</a>
-      <a href="#s2" data-spy="s2"><span class="no">二</span>核心价值排序</a>
-      <a href="#s3" data-spy="s3"><span class="no">三</span>决策算法</a>
-      <a href="#s4" data-spy="s4"><span class="no">四</span>认知系统</a>
-      <a href="#s5" data-spy="s5"><span class="no">五</span>学习系统</a>
-      <a href="#s6" data-spy="s6"><span class="no">六</span>情绪管理</a>
-      <a href="#s7" data-spy="s7"><span class="no">七</span>复盘迭代机制</a>
-      <a href="#s8" data-spy="s8"><span class="no">八</span>修心</a>
-      <p class="ver">OS VERSION<br><b>2026 · Q3</b> · 持续修订中<br>v0.2 新增「修心」模块</p>
+      <a href="#s1" data-spy="s1"><span class="no">一</span>自我定位</a>
+      <a href="#s2" data-spy="s2"><span class="no">二</span>我所珍视的</a>
+      <a href="#s3" data-spy="s3"><span class="no">三</span>财富、工作与自由</a>
+      <a href="#s4" data-spy="s4"><span class="no">四</span>判断与行动</a>
+      <a href="#s5" data-spy="s5"><span class="no">五</span>学习与探索</a>
+      <a href="#s6" data-spy="s6"><span class="no">六</span>感受与联结</a>
+      <a href="#s7" data-spy="s7"><span class="no">七</span>复盘与修正</a>
+      <a href="#s8" data-spy="s8"><span class="no">八</span>观与生活</a>
+      <p class="ver">OS VERSION<br><b>v0.3 · 2026 Q4</b><br>持续修订中 · 本版重写八章</p>
     </div>
   </aside>
 
   <!-- 内容 -->
   <div class="os">
     <p class="crumb rv">关于 ABOUT <b>/</b> 个人操作系统</p>
-    <h1 class="rv d1">一份持续修订的<br>个人操作系统</h1>
+    <h1 class="rv d1">在变化中，认真生活</h1>
     <p class="sub rv d2">A Living Personal OS — Subject to Revision</p>
     <p class="lede rv d3">
-      我不相信一次选择定终身。<br>
-      我相信的是：<em>人由持续修正自己的能力决定。</em><br>
-      以下是我当前的系统版本——它会被复盘不断改写。
+      我不相信一次选择能够定义一生。<br>
+      我相信人可以在经验中认识自己，在反馈中修正判断，在变化中重新选择生活。<br>
+      而所有这些努力，最终都是为了<em>更好地生活</em>。
     </p>
 
-    <h2 id="s1" class="rv"><span class="no">一</span>人生使命</h2>
-    <span class="en rv">Mission</span>
+    <h2 id="s1" class="rv"><span class="no">一</span>自我定位</h2>
+    <span class="en rv">About Me</span>
     <p class="rv">
-      不被既定路径、失败经验、普通叙事和外部评价定义；<b>持续修正自己，主动重建人生</b>。
-      交易是当前最集中、反馈最快的验证场——它承载的不是赚钱本身，
-      而是一个核心判断：我到底是不是一个能靠自己重新选择、重新建构、重新出发的人。
+      我是小马（Evan）。曾从事审计与财务相关工作，目前在探索独立交易、市场研究与 AI 辅助的知识工作。
+    </p>
+    <p class="rv">
+      我对世界的兴趣并不局限于市场。哲学、心理学、社会学、人类学，以及自然、音乐和日常生活，都是我理解人与世界的不同入口。
+    </p>
+    <p class="rv">
+      这座数字花园记录我的思考、研究、项目和复盘。这里不是一份已经完成的人生答卷，而是一份仍在生长、<b>允许修订的公开记录</b>。
     </p>
 
-    <h2 id="s2" class="rv"><span class="no">二</span>核心价值排序</h2>
-    <span class="en rv">Values, in Order</span>
-    <p class="rv">冲突时，排在前面的赢。</p>
+    <h2 id="s2" class="rv"><span class="no">二</span>我所珍视的</h2>
+    <span class="en rv">What Matters</span>
     <ul class="ranks rv">
       <li>
         <span class="rk"></span>
         <span class="rt">主体性</span>
-        <span class="rd">人生是我自己选的，不是被行业、学历、城市、期待推着走的。可以接受辛苦与不确定，不接受"看似体面但失去选择权"的结构。</span>
+        <span class="rd">保有独立判断、主动选择和改变方向的能力，也愿意承担选择的后果。</span>
       </li>
       <li>
         <span class="rk"></span>
         <span class="rt">可塑性</span>
-        <span class="rd">安全感不来自确定性，而来自可逆性：只要保留学习、判断与重新选择的勇气，就没有彻底失败。</span>
+        <span class="rd">不以一次成败定义自己。保护重新开始的条件，比维持某个成功叙事更重要。</span>
       </li>
       <li>
         <span class="rk"></span>
-        <span class="rt">自我生成感</span>
-        <span class="rd">警惕自我麻木。真正不能接受的不是普通生活，而是无意识地、被动地进入某种生活。</span>
+        <span class="rt">清明与好奇</span>
+        <span class="rd">尊重事实，承认无知，愿意理解不同的生活方式，也愿意在证据面前改变看法。</span>
+      </li>
+      <li>
+        <span class="rk"></span>
+        <span class="rt">生命体验</span>
+        <span class="rd">珍惜身体、时间、自然和审美。不把今天全部用来准备一个尚未到来的未来。</span>
+      </li>
+      <li>
+        <span class="rk"></span>
+        <span class="rt">爱与联结</span>
+        <span class="rd">珍视家人、朋友与真实的相遇。自由不意味着脱离关系，而意味着能够自主地选择并认真投入关系。</span>
       </li>
     </ul>
+    <p class="rv">这些价值并非永远按同一顺序排列。真正的判断发生在具体生活之中。</p>
 
-    <h2 id="s3" class="rv"><span class="no">三</span>决策算法</h2>
-    <span class="en rv">Decision Algorithm — Three Questions</span>
-    <p class="rv">犹豫、切换、拖延时，按顺序问自己三个问题：</p>
+    <h2 id="s3" class="rv"><span class="no">三</span>财富、工作与自由</h2>
+    <span class="en rv">Wealth, Work &amp; Freedom</span>
+    <p class="rv">
+      财富的价值，在于它能够保护生活、提供时间，并使人拥有更多可行的选择。长期积累的前提，
+      是避免那些足以摧毁积累的风险，也逐渐认识什么对自己而言<b>已经足够</b>。
+    </p>
+    <p class="rv">
+      交易是我当前理解市场、研究复杂系统与训练决策能力的一种实践。它是一条仍在验证的职业路径，
+      而不是我的全部身份。市场反馈可以检验策略与判断，却不能裁定一个人的价值。
+    </p>
+    <p class="rv">
+      我所追求的自主，不是摆脱一切约束，也不是停止工作，而是能够选择值得投入的工作，
+      并为生活的其他部分保留时间与精力。
+    </p>
+
+    <h2 id="s4" class="rv"><span class="no">四</span>判断与行动</h2>
+    <span class="en rv">Judgment &amp; Action</span>
+    <p class="rv">
+      面对复杂问题，我尝试从事实出发，区分观察、推断与假设，寻找因果机制与替代解释，
+      并保留对不确定性的认识。
+    </p>
+    <p class="rv">当一个重要决定需要作出时，我会问自己三个问题：</p>
     <div class="ask rv">
-      <p>我是在行动，还是在准备行动？<small>找课程、文章、工具、框架——它会让我今天产生真实反馈吗？不会，就只是准备。</small></p>
-      <p>我是在修正错误，还是在保护自我叙事？<small>我现在处理的是事实，还是"我不应该错"的形象？</small></p>
-      <p>我是在追求自由，还是在逃避不可逆选择？<small>这次切换是主动选择，还是因为当前路径开始要求我承担反馈？</small></p>
+      <p>我真正知道什么？<small>事实与推断是否分开？什么证据可能改变我的判断？</small></p>
+      <p>我能够承担什么？<small>最坏的结果是什么？是否仍保有修正或重新开始的空间？</small></p>
+      <p>下一步是什么？<small>能否用一个有限、具体的行动获得真实反馈？这一步是否服务于我真正珍视的生活？</small></p>
     </div>
-
-    <h2 id="s4" class="rv"><span class="no">四</span>认知系统</h2>
-    <span class="en rv">Beliefs &amp; Traps</span>
     <p class="rv">
-      核心信念：人生靠反馈、修正、重构逐渐走出来。与此配套的关键区分是——
-      <b>一次判断错误 ≠ 我这个人不行</b>。只要两者被绑定，反馈就会变得过于痛苦；
-      而反馈太痛苦，人就会逃避反馈，修正也随之停止。
-    </p>
-    <p class="rv">
-      需要长期警惕的陷阱：把准备误认为进步；把方向错误灾难化；
-      对"可能性"上瘾——真正的可能性不是永远不选，而是选择、投入、获得反馈、再修正。
+      不必等到完全理解才行动，也不必为了行动而拒绝思考。判断与实践相互修正。
     </p>
 
-    <h2 id="s5" class="rv"><span class="no">五</span>学习系统</h2>
-    <span class="en rv">Learning Loop</span>
+    <h2 id="s5" class="rv"><span class="no">五</span>学习与探索</h2>
+    <span class="en rv">Learning &amp; Inquiry</span>
     <p class="rv">
-      行动循环优先于准备循环。学习的最小单位不是"读完"，而是<b>产生一次真实反馈</b>：
-      把问题拆到最小可验证单元，逐个解决，每个决策说得出"为什么"。
-      收藏不构成学习，消化并以输出固定下来才算。
+      我希望通过跨学科的学习，逐渐形成一个开放、可修订的世界模型。概念帮助我辨认问题，
+      理论帮助我提出解释，证据帮助我认识<b>解释的边界</b>。
+    </p>
+    <p class="rv">
+      对于能力导向的学习，我重视实践、反馈、迁移与检验；对于探索导向的学习，
+      我同样珍视好奇、理解和阅读本身带来的乐趣。
+    </p>
+    <p class="rv">
+      AI 是我的研究伙伴与工具，而不是判断的替代者。它可以扩展信息处理与表达的能力，
+      但问题的选择、证据的权衡与行动的责任，仍由我自己承担。
     </p>
 
-    <h2 id="s6" class="rv"><span class="no">六</span>情绪管理</h2>
-    <span class="en rv">Emotional Discipline</span>
+    <h2 id="s6" class="rv"><span class="no">六</span>感受与联结</h2>
+    <span class="en rv">Emotion &amp; Connection</span>
     <p class="rv">
-      止损之所以难，是因为它把模糊的失败变成确定的失败。但训练的意义恰在这里：
-      <b>判断错了以后，不崩塌、不逃避、不自我否定，继续修正</b>。
-      把每次止损当作系统修正的数据，而不是对自我的审判——纪律反而带来自由。
+      理性让我理解生活，情感让我知道什么值得珍惜。两者并不矛盾，也不必相互取代。
+    </p>
+    <p class="rv">
+      我希望在感受到情绪时，先允许它存在，再判断是否需要理解或改变它。
+      一次失败可以只是一次失败，一段悲伤可以只是悲伤，不必成为对整个自我的审判。
+    </p>
+    <p class="rv">
+      独处是我的一种生活方式，但不是生活的全部。我也希望保有与他人相处、相互理解、
+      共同经历日常的能力。
     </p>
 
-    <h2 id="s7" class="rv"><span class="no">七</span>复盘迭代机制</h2>
-    <span class="en rv">Review Loop</span>
+    <h2 id="s7" class="rv"><span class="no">七</span>复盘与修正</h2>
+    <span class="en rv">Review &amp; Revision</span>
     <p class="rv">
-      周复盘看执行，月复盘看模式，季度访谈看结构。所有复盘以同一套标签写就：
-      事实 / 推断 / 触发条件 / 反例 / 下一步验证。写下来的东西无法赖账——
-      这是这个系统唯一强制的纪律。公开记录见本站<b>「复盘」</b>栏目。
+      周复盘看执行，月复盘看模式，季度回顾生活结构，年度重新审视方向。重要的经验尽量区分
+      事实、推断、触发条件、反例与下一步验证。
+    </p>
+    <p class="rv">
+      复盘不是为了追求一个始终正确的自己，而是为了让错误可以被发现，让有价值的经验得以积累，
+      让方向可以在现实反馈中改变。
+    </p>
+    <p class="rv">
+      我也尝试审视自己的健康、工作、娱乐与关系，不让任何一个局部目标吞没生活整体。
+      可公开的记录见本站<a class="quiet-link" href="review.html">「复盘」</a>栏目。
     </p>
 
-    <h2 id="s8" class="rv"><span class="no">八</span>修心</h2>
+    <h2 id="s8" class="rv"><span class="no">八</span>观与生活</h2>
     <span class="en rv">Beyond Thinking</span>
     <p class="rv">
-      前七个模块都在优化"思考"这套工具，但工具有它的边界。
-      过度的理性、过度的反思、过度的理智化，本身会成为心灵的病症——
-      分析一切的人，最终被分析困住。
+      <b>读书之后，超越读书；思考之后，超越思考。</b>
     </p>
     <p class="rv">
-      所以这个阶段的方向是：<b>读书之后，超越读书；思考之后，超越思考</b>。
-      有些东西不能反思，只能进入；不能分析，只能体验；不能用理智穷尽，只能被其包裹。
-      混沌、共生、圆融、隐喻、整体——这些不是反理性，而是理性够不到的地方。
-      本模块不设验证指标，不接受复盘审查。本站<a class="jing-mention" href="jing.html"><b>「观」</b></a>页是它的练习场。
+      有些事需要理解，有些事只需要经历。听一首喜欢的歌，走一段没有目的的路，与家人吃一顿饭，
+      在自然中度过一个下午。这些时刻不必证明自己的价值，也不必被转化为知识或成果。
     </p>
+    <p class="rv">
+      本站<a class="quiet-link" href="jing.html">「观」</a>页，是留给感受与审美的一处空间。
+      这里不设验证指标，也不接受复盘审查。
+    </p>
+    <p class="rv">
+      我希望自己既有认识世界的耐心，也有进入世界的勇气；既能建设未来，也能真正经历现在。
+    </p>
+    <div class="ask rv">
+      <p>自由不是生活的终点，而是认真生活的一种条件。</p>
+    </div>
 
     <div class="endmark rv">
       <span class="ln"></span>
