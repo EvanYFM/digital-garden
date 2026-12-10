@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23b3402a'/%3E%3Ctext x='12' y='17.5' font-family='serif' font-size='14' font-weight='700' fill='%23f6f4ee' text-anchor='middle'%3E%E9%A9%AC%3C/text%3E%3C/svg%3E">
-<meta name="description" content="研究——AI 作为杠杆、投资多品种配置，以及一套六层十二模块的个人世界模型：从内到外、自上而下认识自己。框架先于观点。">
+<meta name="description" content="研究——AI 作为杠杆、投资多品种配置，以及一套七层的个人认知体系：自下而上奠基，向上生长，向下修正。框架先于观点。">
 <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141412" media="(prefers-color-scheme: dark)">
 <script>(function(){try{var t=localStorage.getItem("theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
@@ -72,46 +72,61 @@ main{max-width:1080px;margin:0 auto;padding:0 48px}
 .kclink span{font-size:12.5px;color:var(--gray);letter-spacing:.02em}
 .kclink:hover{color:var(--cinnabar)}
 
-/* 个人世界模型（六层十二模块，原知识树） */
+/* 个人认知体系：七层剖面（DOM 自上而下为七→一，左轴箭头向上） */
 .explore{padding:88px 0;border-top:1px solid var(--line)}
-.kt-root{border:1px solid var(--line);background:var(--paper-soft);
-  padding:26px 32px;max-width:860px}
-.kt-root .lab{display:block;font-size:10px;letter-spacing:.3em;color:var(--gray);
-  text-transform:uppercase;margin-bottom:12px}
-.kt-root p{font-family:var(--serif);font-size:15px;line-height:2.2;
-  letter-spacing:.06em;color:var(--ink)}
-.kt-list{position:relative;max-width:860px;margin:44px 0 0;padding-left:34px}
-.kt-list::before{content:"";position:absolute;left:3px;top:12px;bottom:12px;
-  width:1px;background:var(--line)}
-.kt-row{position:relative;padding-bottom:40px}
-.kt-row:last-child{padding-bottom:0}
-.kt-row::before{content:"";position:absolute;left:-34px;top:8px;width:7px;height:7px;
-  border:1px solid var(--ink);border-radius:50%;background:var(--paper);
-  transition:background .5s}
-.kt-row:hover::before{background:var(--ink)}
-.kt-row .kh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-.kt-row .kn{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--cinnabar);
-  letter-spacing:.1em;line-height:1.2}
-.kt-row h5{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.1em}
-.kt-row .ken{font-size:9.5px;letter-spacing:.24em;color:var(--gray);text-transform:uppercase}
-.kt-row p{margin-top:12px;font-size:12.5px;line-height:2.1;color:var(--gray);max-width:40em}
-/* 手风琴：默认折叠，点击展开该层概念与注释；左侧节点空心→展开实心 */
-.kt-row .kh{cursor:pointer;user-select:none;-webkit-user-select:none}
-.kt-row .kh:focus-visible{outline:1px solid var(--line-strong);outline-offset:6px}
-.kt-row h5{transition:transform .5s var(--ease)}
-.kt-row .kh:hover h5{transform:translateX(8px)}
-.kt-row::before{background:transparent;border:1px solid var(--ink);box-sizing:border-box}
-.kt-row.open::before{background:var(--ink)}
-.kt-detail{display:none}
-.kt-row.open .kt-detail{display:block;animation:ktIn .7s var(--ease)}
+.ifw{position:relative;max-width:900px;margin-top:8px;padding-left:40px}
+.ifw::before{content:"";position:absolute;left:11px;top:16px;bottom:16px;width:1px;
+  background:var(--line)}
+.ifw::after{content:"";position:absolute;left:7.5px;top:3px;width:0;height:0;
+  border-left:4px solid transparent;border-right:4px solid transparent;
+  border-bottom:7px solid var(--line-strong)}
+.ifw-row{border-top:1px solid var(--line)}
+.ifw-row:last-child{border-bottom:1px solid var(--line)}
+.ifw-h{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;align-items:start;
+  gap:0 16px;padding:19px 4px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.ifw-h:focus-visible{outline:1px solid var(--line-strong);outline-offset:5px}
+.ifw-n{grid-column:1;font-family:var(--serif);font-size:17px;font-weight:600;
+  color:var(--cinnabar);letter-spacing:.1em;line-height:1.5}
+.ifw-t{grid-column:2;min-width:0}
+.ifw-tl{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.ifw-tl h5{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:.1em;
+  line-height:1.5;transition:transform .5s var(--ease)}
+.ifw-h:hover .ifw-tl h5{transform:translateX(6px)}
+.ifw-en{font-size:9.5px;letter-spacing:.24em;color:var(--gray);text-transform:uppercase}
+.ifw-q{display:block;margin-top:7px;font-size:12.5px;line-height:1.9;color:var(--charcoal);
+  letter-spacing:.04em}
+.ifw-s{grid-column:3;font-size:11.5px;color:var(--gray);letter-spacing:.06em;
+  text-align:right;white-space:nowrap;line-height:1.9;padding-top:3px}
+.ifw-d{display:none}
+.ifw-row.open .ifw-d{display:block;animation:ktIn .7s var(--ease)}
 @keyframes ktIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.kt-terms{list-style:none;margin:16px 0 0;padding:0;max-width:46em}
-.kt-terms li{display:flex;gap:16px;padding:10px 0;border-top:1px solid var(--line);
+.ifw-d p{margin:0 0 14px;font-size:12.5px;line-height:2.1;color:var(--gray);max-width:40em}
+.ifw-terms{list-style:none;margin:0 0 24px;padding:0;max-width:46em}
+.ifw-terms li{display:flex;gap:16px;padding:9px 0;border-top:1px solid var(--line);
   font-size:12.5px;line-height:1.9;align-items:baseline}
-.kt-terms li:first-child{border-top:none}
-.kt-terms b{font-family:var(--serif);font-weight:600;color:var(--charcoal);
+.ifw-terms li:first-child{border-top:none}
+.ifw-terms b{font-family:var(--serif);font-weight:600;color:var(--charcoal);
   letter-spacing:.08em;flex:0 0 6em;font-size:13px}
-.kt-terms span{color:var(--gray)}
+.ifw-terms span{color:var(--gray)}
+/* 学科 × 层：主要调用位置 */
+.ifw-map{max-width:900px;margin-top:52px}
+.ifw-map .lab{display:block;font-size:10px;letter-spacing:.3em;color:var(--gray);
+  text-transform:uppercase;margin-bottom:16px}
+.ifw-tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.ifw-tbl th,.ifw-tbl td{font-size:11px;text-align:center;padding:10px 0;
+  border-top:1px solid var(--line);color:var(--gray);white-space:nowrap}
+.ifw-tbl thead th{border-top:none;font-weight:400;letter-spacing:.12em;font-size:10px}
+.ifw-tbl th:first-child,.ifw-tbl td:first-child{text-align:left;width:9em;
+  color:var(--charcoal);letter-spacing:.06em}
+.ifw-tbl td i{display:inline-block;width:5px;height:5px;border-radius:50%;
+  background:var(--ink);vertical-align:middle}
+.ifw-map-list{display:none}
+.ifw-map-list li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;
+  border-top:1px solid var(--line);font-size:12px;color:var(--charcoal)}
+.ifw-map-list li:first-child{border-top:none}
+.ifw-map-list li span{color:var(--gray);letter-spacing:.12em;flex:none}
+.ifw-note{margin-top:14px;font-size:11px;letter-spacing:.06em;color:var(--gray);line-height:2}
+.ifw-note b{font-weight:400;color:var(--cinnabar)}
 .exp-note{margin-top:48px;font-size:11px;letter-spacing:.2em;color:var(--gray)}
 .exp-note b{font-weight:400;color:var(--cinnabar)}
 
@@ -144,10 +159,14 @@ footer{border-top:1px solid var(--line);margin-top:60px}
   .pr{border-left:none;padding-left:0}
   .var{border-right:none!important;border-bottom:1px solid var(--line)!important}
   .var:last-child{border-bottom:none!important}
-  .kt-root{padding:22px 24px}
-  .kt-list{padding-left:26px}
-  .kt-row::before{left:-26px}
-  .kt-row p{max-width:none}
+  .ifw{padding-left:28px}
+  .ifw::before{left:5px}
+  .ifw::after{left:1.5px}
+  .ifw-h{grid-template-columns:1.8em minmax(0,1fr);gap:0 12px;padding:17px 2px}
+  .ifw-s{grid-column:2;text-align:left;white-space:normal;padding-top:6px}
+  .ifw-d p,.ifw-terms{max-width:none}
+  .ifw-tbl{display:none}
+  .ifw-map-list{display:block;list-style:none;margin:0;padding:0}
 }
 
 /* 尊重系统「减少动态效果」设置：动效停，内容全显 */
@@ -169,7 +188,7 @@ footer{border-top:1px solid var(--line);margin-top:60px}
 .toc a.on{color:var(--ink)}
 .toc a.on i{background:var(--cinnabar);border-color:var(--cinnabar);transform:scale(1.25)}
 @media (max-width:1239px){.toc{display:none}}
-principles, line-ai, line-inv, wmodel{scroll-margin-top:120px}
+#principles,#line-ai,#line-inv,#iframework{scroll-margin-top:120px}
 </style>
 </head>
 <body>
@@ -210,14 +229,14 @@ principles, line-ai, line-inv, wmodel{scroll-margin-top:120px}
     <a href="#principles"><span>研究准则</span><i></i></a>
     <a href="#line-ai"><span>主线 · AI</span><i></i></a>
     <a href="#line-inv"><span>主线 · 投资</span><i></i></a>
-    <a href="#wmodel"><span>世界模型</span><i></i></a>
+    <a href="#iframework"><span>认知体系</span><i></i></a>
     </nav>
   <div class="page-head">
     <p class="crumb rv">INDEX <b>/</b> 研究 RESEARCH</p>
     <h1 class="rv d1">研 究</h1>
     <p class="en-title rv d2">Research — Frameworks Before Opinions</p>
     <p class="lede rv d3">
-      主线有三：AI 是杠杆，投资是实践，世界模型是生长方向。<br>
+      主线有三：AI 是杠杆，投资是实践，认知体系是生长方向。<br>
       研究的意义不是更确信，而是更清楚地知道自己可能错在哪里。
     </p>
   </div>
@@ -280,92 +299,179 @@ principles, line-ai, line-inv, wmodel{scroll-margin-top:120px}
     </div>
   </section>
 
-  <!-- 个人世界模型：源自《成年人世界模型 v1.0》，六层十二模块 -->
-  <section class="explore" id="wmodel">
+  <!-- 个人认知体系 v2.0：七层，自下而上奠基、向上生长、向下修正 -->
+  <section class="explore" id="iframework">
     <div class="line-head rv">
       <span class="line-num">三</span>
-      <h2>个人世界模型</h2>
-      <span class="en">The Personal World Model</span>
+      <h2>个人认知体系</h2>
+      <span class="en">The Personal Intellectual Framework</span>
       <span class="ln"></span>
     </div>
     <p class="line-intro rv">
-      一套<b>理解自己、理解他人、理解社会、判断证据并采取行动</b>的基础模型。
-      六层十二模块，<b>从内到外、自上而下</b>：先校准「我凭什么相信」，再问「我为什么这样想」，
-      走向他人、互动与社会，最后收回「我应当怎样生活、怎样行动」——每一圈都更深地认识自己。
-      模型允许被修正，不为收藏学科。点击任一层，展开该层的模块与首轮关注点。
+      七层，自下而上。每层不是一门学科，而是一种<b>认知功能</b>——层内学科是工具，不是边界：
+      行为金融学同时被第二、三、五层调用。层与层之间<b>向上奠基、向下修正</b>：
+      上层为下层提出值得回答的问题，下层的真实反馈改写上层的假设。
+      体系允许被修正，不为收藏学科。点击任一层，展开层内工具与首轮关注点。
     </p>
 
-    <a class="kclink rv d1" href="article.html#u1791296374645">世界模型 v1.0 · 全文 <span>——六个问题连接学科，第一轮先掌握三个模型 ↗</span></a>
+    <a class="kclink rv d1" href="article.html#u1791296374645">认知体系 v2.0 · 全文 <span>——七层结构、v1.0 映射与三速学习飞轮 ↗</span></a>
 
-    <div class="kt-root rv d1">
-      <span class="lab">根问题 · The Root Question</span>
-      <p>成年人面对的问题大多没有标准答案：问题是什么、证据可靠吗、别人为什么这样行动、我重视什么、选错了怎样修正。<br>学习方式：问题驱动　·　学科主干兜底　·　真实案例　·　主动测验　·　复盘更新</p>
+    <div class="ifw rv d1" id="ifwList">
+      <div class="ifw-row">
+        <div class="ifw-h" role="button" tabindex="0" aria-expanded="false">
+          <span class="ifw-n">七</span>
+          <div class="ifw-t">
+            <div class="ifw-tl"><h5>价值与主体性</h5><span class="ifw-en">Value &amp; Agency</span></div>
+            <span class="ifw-q">我为什么思考与行动？</span>
+          </div>
+          <span class="ifw-s">伦理学 · 价值哲学</span>
+        </div>
+        <div class="ifw-d">
+          <p>最上层回答「为什么」，也是最强的选择器——它决定下面六层哪些值得投入。这一层没有客观答案，只有承担。</p>
+          <ul class="ifw-terms">
+            <li><b>价值哲学</b><span>什么本身值得——不是「有用」，是「即使无用也要」；价值不能外包给效率</span></li>
+            <li><b>伦理学</b><span>如何对待他人——规则、后果与德性三条路径，选哪条会改变你看同一件事的方式</span></li>
+            <li><b>人生目标</b><span>取舍的排序——目标不是清单，是排序；不排序，等于把选择权交给当下最响的声音</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ifw-row">
+        <div class="ifw-h" role="button" tabindex="0" aria-expanded="false">
+          <span class="ifw-n">六</span>
+          <div class="ifw-t">
+            <div class="ifw-tl"><h5>智能拓展</h5><span class="ifw-en">Extended Intelligence</span></div>
+            <span class="ifw-q">如何突破个体认知边界？</span>
+          </div>
+          <span class="ifw-s">人机协作 · 知识工程</span>
+        </div>
+        <div class="ifw-d">
+          <p>个体认知有硬上限，突破靠外部结构——工具、他人与可复用的流程。AI 在这一层是接口，不是一门新学科。</p>
+          <ul class="ifw-terms">
+            <li><b>人机协作</b><span>先有假设，再让机器反驳——没有假设的人得到答案，有假设的人得到验证</span></li>
+            <li><b>集体智能</b><span>分工与异质——同质的人互相确认，异质的人互相纠错；分歧比共识更贵</span></li>
+            <li><b>知识工程</b><span>把判断外部化——概念、索引、模板；不能复用的理解，等于每次都从零开始</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ifw-row">
+        <div class="ifw-h" role="button" tabindex="0" aria-expanded="false">
+          <span class="ifw-n">五</span>
+          <div class="ifw-t">
+            <div class="ifw-tl"><h5>决策与行动</h5><span class="ifw-en">Decision &amp; Action</span></div>
+            <span class="ifw-q">在不确定性中如何选择？</span>
+          </div>
+          <span class="ifw-s">决策论 · 博弈论</span>
+        </div>
+        <div class="ifw-d">
+          <p>从「看懂了」到「下注」。不确定性无法消除，只能定价；这一层的产出是规则，不是观点。</p>
+          <ul class="ifw-terms">
+            <li><b>决策理论</b><span>期望值与赔付结构——先算错一次的代价，再算对的概率</span></li>
+            <li><b>博弈论</b><span>你的最优取决于别人的选择——市场是最大的博弈场，也是唯一不告诉你规则的那一个</span></li>
+            <li><b>鲁棒决策</b><span>不做最优，做不坏——可逆性优先于收益率，活着比算对重要</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ifw-row">
+        <div class="ifw-h" role="button" tabindex="0" aria-expanded="false">
+          <span class="ifw-n">四</span>
+          <div class="ifw-t">
+            <div class="ifw-tl"><h5>世界建模</h5><span class="ifw-en">World Modeling</span></div>
+            <span class="ifw-q">世界如何运行与演化？</span>
+          </div>
+          <span class="ifw-s">系统论 · 复杂科学</span>
+        </div>
+        <div class="ifw-d">
+          <p>世界如何运行。不是学科拼图，是几套反复可用的机制：反馈、涌现、激励、路径依赖。</p>
+          <ul class="ifw-terms">
+            <li><b>系统论</b><span>元素—关系—反馈——改变结构比改变人的意愿有效</span></li>
+            <li><b>复杂科学</b><span>涌现与自组织——宏观秩序没有宏观指挥者，不必去找「谁在决定」</span></li>
+            <li><b>社会与演化</b><span>结构塑造个体，个体改写结构——路径依赖解释了为什么「明明更差却还在运行」</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ifw-row">
+        <div class="ifw-h" role="button" tabindex="0" aria-expanded="false">
+          <span class="ifw-n">三</span>
+          <div class="ifw-t">
+            <div class="ifw-tl"><h5>推理与判断</h5><span class="ifw-en">Inference &amp; Judgment</span></div>
+            <span class="ifw-q">如何从证据得到合理结论？</span>
+          </div>
+          <span class="ifw-s">逻辑 · 因果 · 贝叶斯</span>
+        </div>
+        <div class="ifw-d">
+          <p>从证据到结论的工序。这一层决定你是「有观点」还是「有判断」。</p>
+          <ul class="ifw-terms">
+            <li><b>逻辑学</b><span>有效性与真实性是两件事——论证没毛病，前提也可能是错的</span></li>
+            <li><b>因果推断</b><span>相关不是因果——机制、干预与反事实，三者至少有一个</span></li>
+            <li><b>贝叶斯更新</b><span>先给基准率，再看证据强度——不写先验的人，其实把先验设成了「我对」</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ifw-row">
+        <div class="ifw-h" role="button" tabindex="0" aria-expanded="false">
+          <span class="ifw-n">二</span>
+          <div class="ifw-t">
+            <div class="ifw-tl"><h5>认知与学习</h5><span class="ifw-en">Cognition &amp; Learning</span></div>
+            <span class="ifw-q">我如何获取、处理并积累知识？</span>
+          </div>
+          <span class="ifw-s">认知科学 · 学习科学</span>
+        </div>
+        <div class="ifw-d">
+          <p>获取、处理与积累知识的机制。知道大脑怎么省力，才知道自己会在哪里偷懒。</p>
+          <ul class="ifw-terms">
+            <li><b>认知科学</b><span>注意与工作记忆是瓶颈——不是记不住，是一次装不下</span></li>
+            <li><b>学习科学</b><span>提取而非重读——间隔、测验、交错，让记忆变成可调用</span></li>
+            <li><b>元认知</b><span>对「自己会不会」的判断——最容易错的一环，也最难自查</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ifw-row">
+        <div class="ifw-h" role="button" tabindex="0" aria-expanded="false">
+          <span class="ifw-n">一</span>
+          <div class="ifw-t">
+            <div class="ifw-tl"><h5>认识论基础</h5><span class="ifw-en">Epistemology</span></div>
+            <span class="ifw-q">我凭什么认为自己知道？</span>
+          </div>
+          <span class="ifw-s">认识论 · 科学哲学</span>
+        </div>
+        <div class="ifw-d">
+          <p>地基。它不产出结论，只产出证据标准——决定上层所有判断的可信上限。</p>
+          <ul class="ifw-terms">
+            <li><b>认识论</b><span>信念与辩护——「我相信」与「我知道」之间，隔着一条证据链</span></li>
+            <li><b>科学哲学</b><span>可证伪划出边界——不可反驳的命题，不承担知识的责任</span></li>
+            <li><b>证据标准</b><span>一手 / 二手 / 传闻——先分级，再讨论；口径不明的数据，等于没有数据</span></li>
+          </ul>
+        </div>
+      </div>
     </div>
 
-    <div class="kt-list rv d2" id="ktList">
-      <div class="kt-row">
-        <div class="kh"><span class="kn">L1</span><h5>认识世界</h5><span class="ken">Knowing the World</span></div>
-        <div class="kt-detail">
-          <p>核心问题「我凭什么相信？」——一切判断的地基。先校准认识的工具，再谈认识的结论：逻辑管论证，概率管不确定，科学方法管证据。</p>
-          <ul class="kt-terms">
-            <li><b>① 逻辑学</b><span>命题、演绎与归纳、必要与充分条件、论证有效性与前提真实性、常见谬误</span></li>
-            <li><b>② 概率统计</b><span>基准率、条件概率、贝叶斯更新、大数定律、回归均值、相关与因果</span></li>
-            <li><b>③ 认识论</b><span>信念与证据、可检验性、可证伪性、测量、因果推断、证据的适用边界</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="kt-row">
-        <div class="kh"><span class="kn">L2</span><h5>理解自己</h5><span class="ken">Understanding Myself</span></div>
-        <div class="kt-detail">
-          <p>核心问题「人为什么这样想、这样行动？」——向内看：每一条判断与决策的第一现场，都在自己的注意、记忆、情绪与动机里。</p>
-          <ul class="kt-terms">
-            <li><b>④ 认知心理学</b><span>注意、记忆、学习、启发式、认知偏差、元认知</span></li>
-            <li><b>⑤ 情绪与动机</b><span>情绪、奖励与动机、自我控制、人格差异、情境影响</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="kt-row">
-        <div class="kh"><span class="kn">L3</span><h5>理解互动</h5><span class="ken">Understanding Interaction</span></div>
-        <div class="kt-detail">
-          <p>核心问题「人怎样受别人影响？为什么合作或竞争？」——从自己走向他人：从众与认同是心理的，激励与博弈是结构的。</p>
-          <ul class="kt-terms">
-            <li><b>⑥ 社会心理学</b><span>从众、服从、社会认同、归因、群体行为</span></li>
-            <li><b>⑦ 经济与博弈</b><span>稀缺、机会成本、激励、信息不对称、委托—代理、合作与竞争</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="kt-row">
-        <div class="kh"><span class="kn">L4</span><h5>理解社会</h5><span class="ken">Understanding Society</span></div>
-        <div class="kt-detail">
-          <p>核心问题「结构怎样影响个体？权力与制度怎样运行？今天的秩序怎样形成？」——个体行为叠加成结构，结构再反过来塑造个体。</p>
-          <ul class="kt-terms">
-            <li><b>⑧ 社会学</b><span>阶层、身份、规范、社会资本、组织与网络</span></li>
-            <li><b>⑨ 政治、法律与制度</b><span>权力、合法性、国家、官僚制、权利、契约、责任、公共选择</span></li>
-            <li><b>⑩ 历史与人类学</b><span>制度形成、路径依赖、文化差异、比较视角、历史语境</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="kt-row">
-        <div class="kh"><span class="kn">L5</span><h5>理解人生</h5><span class="ken">Understanding Life</span></div>
-        <div class="kt-detail">
-          <p>核心问题「我应该怎样生活？」——穿过前四层之后，价值判断无法外包：自由与稳定、意义、死亡、关系与个人选择。</p>
-          <ul class="kt-terms">
-            <li><b>⑪ 哲学</b><span>认识论、伦理学、政治哲学、心灵哲学、自由、死亡与意义</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="kt-row">
-        <div class="kh"><span class="kn">L6</span><h5>回到现实</h5><span class="ken">Back to Reality</span></div>
-        <div class="kt-detail">
-          <p>核心问题「我应该怎样行动？」——模型落回地面：决策、沟通、谈判、关系、职业、金钱与风险管理。经验与反证回到 L1，模型开始下一轮修正。</p>
-          <ul class="kt-terms">
-            <li><b>⑫ 实践智慧</b><span>决策、沟通、谈判、关系、职业、金钱与风险管理</span></li>
-          </ul>
-        </div>
-      </div>
+    <div class="ifw-map rv d2">
+      <span class="lab">学科 × 层 · 主要调用位置</span>
+      <table class="ifw-tbl">
+        <thead>
+          <tr><th>工具 / 学科</th><th>认识论</th><th>认知学习</th><th>推理判断</th><th>世界建模</th><th>决策行动</th><th>智能拓展</th><th>价值主体</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>行为金融学</td><td></td><td><i></i></td><td><i></i></td><td></td><td><i></i></td><td></td><td></td></tr>
+          <tr><td>认知神经科学</td><td></td><td><i></i></td><td><i></i></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>概率与统计</td><td><i></i></td><td></td><td><i></i></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>复杂科学</td><td></td><td></td><td></td><td><i></i></td><td></td><td></td><td></td></tr>
+          <tr><td>社会与制度</td><td></td><td></td><td></td><td><i></i></td><td></td><td></td><td><i></i></td></tr>
+          <tr><td>知识工程</td><td></td><td><i></i></td><td></td><td></td><td></td><td><i></i></td><td></td></tr>
+        </tbody>
+      </table>
+      <ul class="ifw-map-list">
+        <li>行为金融学<span>二 · 三 · 五</span></li>
+        <li>认知神经科学<span>二 · 三</span></li>
+        <li>概率与统计<span>一 · 三</span></li>
+        <li>复杂科学<span>四</span></li>
+        <li>社会与制度<span>四 · 七</span></li>
+        <li>知识工程<span>二 · 六</span></li>
+      </ul>
+      <p class="ifw-note">注　点阵标的是<b>主要调用位置</b>，不是学科归属。同一门学科被多层调用，正是「不把学科当边界」的意思——行为金融学要解释行为机制（二）、检验因果（三）、改善决策（五），缺一层就只剩故事。</p>
     </div>
 
-    <p class="exp-note rv d3"><b>注</b>　第一轮优先打底：什么值得相信 → 人为什么这么做 → 激励如何改变行为；先掌握三个模型——事实与推断的区分、基准率与贝叶斯更新、激励结构。自然科学素养贯穿各层，不另开课程线；学习与行动同步推进，不必等补齐认知才开始生活。</p>
+    <p class="exp-note rv d3"><b>注</b>　学习方式：问题驱动 · 学科主干兜底 · 真实案例 · 主动测验 · 复盘更新。第一轮先掌握三个模型——事实与推断的区分、基准率与贝叶斯更新、激励结构；它们分别落在第一、三、四层。不必等补齐认知才开始生活。</p>
   </section>
 </main>
 
@@ -381,29 +487,24 @@ principles, line-ai, line-inv, wmodel{scroll-margin-top:120px}
 
 <script>
 
-/* 知识树手风琴：单开模式，默认展开第一层 */
+/* 认知体系七层剖面：单开手风琴，默认全部折叠（先看整张剖面，再按层展开） */
 (function(){
-  var rows=[].slice.call(document.querySelectorAll('#ktList .kt-row'));
+  var rows=[].slice.call(document.querySelectorAll('#ifwList .ifw-row'));
   if(!rows.length)return;
   function openRow(r){
     rows.forEach(function(x){
       var on=x===r;
       x.classList.toggle('open',on);
-      x.querySelector('.kh').setAttribute('aria-expanded',on?'true':'false');
+      x.querySelector('.ifw-h').setAttribute('aria-expanded',on?'true':'false');
     });
   }
   rows.forEach(function(r){
-    var h=r.querySelector('.kh');
-    h.setAttribute('role','button');
-    h.setAttribute('tabindex','0');
-    h.setAttribute('aria-expanded','false');
+    var h=r.querySelector('.ifw-h');
     h.addEventListener('click',function(){openRow(r.classList.contains('open')?null:r);});
     h.addEventListener('keydown',function(e){
       if(e.key==='Enter'||e.key===' '){e.preventDefault();openRow(r.classList.contains('open')?null:r);}
     });
   });
-  rows[0].classList.add('open');
-  rows[0].querySelector('.kh').setAttribute('aria-expanded','true');
 })();
 </script>
 <script>

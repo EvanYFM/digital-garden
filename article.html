@@ -678,12 +678,30 @@ function getId(){
 }
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 
+/* 分节锚点（#s1…）：把当前文章 id 固化进 ?id=，使 #sN 不再丢失文章身份。
+   目录链接因此可分享为 article.html?id=xxx#s5；同文档内点击只改 hash，不重载。 */
+function normalizeUrl(id){
+  try{
+    if(!/[?&]id=/i.test(location.search))history.replaceState(null,'','?id='+id);
+  }catch(e){}
+}
+/* 载入后若带 #sN，回到该节（文章是 JS 渲染的，浏览器首屏滚动会落空） */
+function jumpToSection(){
+  var m=/^#s(\d+)$/.exec(location.hash);
+  if(!m)return false;
+  var t=document.getElementById('s'+m[1]);
+  if(!t)return false;
+  t.scrollIntoView();
+  return true;
+}
+
 function render(){
   var id=getId(),a=ARTICLES[id]||USER[id],idx=ORDER.indexOf(id);
   var prev=ORDER[idx-1],next=ORDER[idx+1];
   if(!a)return;
   /* 用户文章走 Markdown 渲染分支 */
   if(id.charAt(0)==='u'){renderUser(id,a);return;}
+  normalizeUrl(id);
   document.title=(a.title.replace(/<br>/g,' '))+' — 小马';
   var md=document.querySelector('meta[name="description"]');
   if(md)md.setAttribute('content',(a.intro||'').replace(/<[^>]+>/g,''));
@@ -692,7 +710,7 @@ function render(){
   var toc=document.getElementById('tocBox');
   var tocHTML='<button class="toc-fold" id="tocFold" type="button" title="收起目录，正文居中"><span class="sq"></span>收起目录</button>';
   a.chapters.forEach(function(c,i){
-    tocHTML+='<a href="#s'+(i+1)+'" data-spy="s'+(i+1)+'"><span class="no">'+c.no+'</span>'+esc(c.zh)+'</a>';
+    tocHTML+='<a href="?id='+id+'#s'+(i+1)+'" data-spy="s'+(i+1)+'"><span class="no">'+c.no+'</span>'+esc(c.zh)+'</a>';
   });
   tocHTML+='<a class="toc-back" href="notes.html"><span class="sq"></span>返回思考</a>';
   toc.innerHTML=tocHTML;
@@ -744,10 +762,12 @@ function render(){
   reveal();
   /* 目录滚动高亮 */
   spy();
+  jumpToSection();
 }
 
 /* 用户文章：Markdown 正文 + 自动目录（H2 收进左侧），无上一篇下一篇 */
 function renderUser(id,a){
+  normalizeUrl(id);
   document.title=(a.title||'无题')+' — 小马';
   var md=document.querySelector('meta[name="description"]');
   if(md)md.setAttribute('content',(a.intro||String(a.body||'').replace(/[#>*`\-\[\]]/g,'').slice(0,80)));
@@ -803,12 +823,13 @@ function renderUser(id,a){
   if(hs.length&&hs[0].tagName==='H1'&&mdBody.firstElementChild===hs[0])hs.shift();
   hs.forEach(function(h){
     n++;h.id='s'+n;
-    tocHTML+='<a href="#s'+n+'" data-spy="s'+n+'"><span class="no">'+n+'</span>'+esc(h.textContent)+'</a>';
+    tocHTML+='<a href="?id='+id+'#s'+n+'" data-spy="s'+n+'"><span class="no">'+n+'</span>'+esc(h.textContent)+'</a>';
   });
   tocHTML+='<a class="toc-back" href="notes.html"><span class="sq"></span>返回思考</a>';
   toc.innerHTML=tocHTML;
   document.getElementById('pnBox').innerHTML='';
   reveal();
+  jumpToSection();
   /* 删除：墓碑标记（tombstone）随同步传播，渲染层一律跳过 */
   var del=document.getElementById('delArt');
   if(del)del.addEventListener('click',function(){
@@ -927,7 +948,9 @@ try{  /* #u 路由：USER 未到位前 getId() 兜底返回 a0，会先渲染成
         +'返回 <a href="notes.html" style="color:var(--ink);border-bottom:1px solid var(--line)">思考列表</a>'
         +' 或 <a href="index.html" style="color:var(--ink);border-bottom:1px solid var(--line)">回到首页</a>。</p>';
     }else{
-      render();window.scrollTo(0,0);
+      render();
+      /* 带 #sN 深链时由 renderUser 内的 jumpToSection 定位，不再强制回顶 */
+      if(!/^#s\d+$/.test(location.hash))window.scrollTo(0,0);
     }
   });
   /* 概念层（Phase 1）：概念到位后注册索引并链接化全文 [[ ]] 占位 */
