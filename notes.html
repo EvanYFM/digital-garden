@@ -289,17 +289,15 @@ footer{border-top:1px solid var(--line);margin-top:60px}
   </a>
 
   <!-- 特写：自动跟随最新一篇（静态 8 篇 + 写作台发布），此为 JS 未就绪时的兜底内容 -->
-  <a class="featured rv" id="feat" href="article.html">
+  <!-- 特写：由最新一篇填充；无数据时整块不出现 -->
+  <a class="featured rv" id="feat" href="notes.html#index" style="display:none">
     <div class="feat-tag">
       <span class="sq"></span>
       <span>Featured · 本期特写</span>
     </div>
-    <h2>利率、汇率与情绪：一个交易员候选人的宏观笔记</h2>
-    <p class="excerpt">
-      宏观不是预测的游戏，而是识别主要矛盾的游戏。这篇笔记记录我如何搭建自己的观察框架：
-      先确认数据口径，再区分事实与推断，最后写下会让我改变看法的反例——写下来，是为了让未来的自己可以审查。
-    </p>
-    <p class="meta">宏观研究<i>·</i>2026 · 06 · 12<i>·</i>约 18 分钟</p>
+    <h2>文章在生长</h2>
+    <p class="excerpt">最近修订的一篇会出现在这里。</p>
+    <p class="meta"></p>
     <span class="go">阅读全文 · READ</span>
   </a>
 
@@ -323,41 +321,6 @@ footer{border-top:1px solid var(--line);margin-top:60px}
     <div id="sBox" style="display:none"></div>
 
     <div id="rowBox">
-    <a class="row rv" href="article.html#a1">
-      <h4>止损的纪律，与承认错误的自由</h4>
-      <span class="cat"><i class="gd gd-ever"></i>交易日志</span>
-      <span class="date">2026 · 08 · 02</span>
-    </a>
-    <a class="row rv" href="article.html#a2">
-      <h4>过度准备，是一种体面的逃避</h4>
-      <span class="cat"><i class="gd gd-grow"></i>自我观察</span>
-      <span class="date">2026 · 07 · 18</span>
-    </a>
-    <a class="row rv" href="article.html#a3">
-      <h4>把 AI 用成外脑，而不是拐杖</h4>
-      <span class="cat"><i class="gd gd-ever"></i>工具方法论</span>
-      <span class="date">2026 · 06 · 30</span>
-    </a>
-    <a class="row rv" href="article.html#a4">
-      <h4>一次坏判断 ≠ 我不行：复盘的基本功</h4>
-      <span class="cat"><i class="gd gd-grow"></i>复盘</span>
-      <span class="date">2026 · 05 · 28</span>
-    </a>
-    <a class="row rv" href="article.html#a5">
-      <h4>自由不是保留所有选项</h4>
-      <span class="cat"><i class="gd gd-grow"></i>长期主义</span>
-      <span class="date">2026 · 05 · 09</span>
-    </a>
-    <a class="row rv" href="article.html#a6">
-      <h4>我的每日仪表盘：让数据自己说话</h4>
-      <span class="cat"><i class="gd gd-seed"></i>工具方法论</span>
-      <span class="date">2026 · 04 · 20</span>
-    </a>
-    <a class="row rv" href="article.html#a7">
-      <h4>为什么把网站做成一座安静的园子</h4>
-      <span class="cat"><i class="gd gd-seed"></i>关于本站</span>
-      <span class="date">2026 · 04 · 01</span>
-    </a>
     </div>
     <div class="pager" id="pager" style="display:none">
       <button id="pgPrev" type="button">← 上一页</button>
@@ -404,7 +367,7 @@ footer{border-top:1px solid var(--line);margin-top:60px}
 /* ===== 随记：碎片捕捉（本机 + 云端同步） ===== */
 (function(){
   var KEY='fragments';
-  /* 已长成文章的随记登记处：{ 随记时间戳 : {href:'article.html#a1', title:'文章标题'} }
+  /* 已长成文章的随记登记处：{ 随记时间戳 : {href:'article.html#u<时间戳>', title:'文章标题'} }
      仅用于静态 8 篇（a0-a7）：某条随记被移植成静态文章后在此加一行。
      用户文章无需登记——发布后自动按文章 seeds 里的时间戳匹配出「已长成」回链 */
   var FRAG_GROWN={
@@ -584,11 +547,11 @@ footer{border-top:1px solid var(--line);margin-top:60px}
     items.sort(function(x,y){return dir*(y.ts-x.ts);});
     pages=Math.max(1,Math.ceil(items.length/PAGE));
     if(page>=pages)page=pages-1;
-    box.innerHTML=items.slice(page*PAGE,page*PAGE+PAGE).map(function(it){
+    box.innerHTML=items.length ? items.slice(page*PAGE,page*PAGE+PAGE).map(function(it){
       return '<a class="row rv in" href="'+it.href+'"><h4>'+esc2(it.title)+'</h4>'
         +'<span class="cat">'+(it.cls?'<i class="'+it.cls+'"></i>':'')+esc2(it.cat)+'</span>'
         +'<span class="date">'+fmt(it.ts)+'</span></a>';
-    }).join('');
+    }).join('') : '<p style="padding:28px 0;font-size:13px;color:var(--gray)">还没有条目。去 <a href="write.html" style="color:var(--ink);border-bottom:1px solid var(--line)">写作台</a> 写第一篇。</p>';
     pagerEl.style.display=pages>1?'flex':'none';
     info.textContent=(page+1)+' / '+pages;
     prevB.disabled=page===0;
@@ -709,26 +672,7 @@ footer{border-top:1px solid var(--line);margin-top:60px}
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
   function ts(s){var p=String(s).trim().split(' · ');return p.length===3?new Date(+p[0],+p[1]-1,+p[2]).getTime():0;}
   /* 静态 8 篇的题名/摘要（与 article.html ARTICLES.intro 同源，改文章时记得同步这 8 行） */
-  var STATIC=[
-    {id:'a1',t:'止损的纪律，与承认错误的自由',cat:'交易日志',date:'2026 · 08 · 02',rd:'约 12 分钟',
-     x:'一次坏判断不等于「我不行」。把止损当作系统修正的数据，而非对自我的审判——纪律反而带来自由。'},
-    {id:'a2',t:'过度准备，是一种体面的逃避',cat:'自我观察',date:'2026 · 07 · 18',rd:'约 10 分钟',
-     x:'准备让人感觉安全，因为它推迟了被反馈审判的时刻。识别「准备循环」与「行动循环」的边界。'},
-    {id:'a3',t:'把 AI 用成外脑，而不是拐杖',cat:'工具方法论',date:'2026 · 06 · 30',rd:'约 9 分钟',
-     x:'工具放大的是已有的思考结构。没有假设的人从 AI 那里得到的是答案，有假设的人得到的是验证。'},
-    {id:'a0',t:'利率、汇率与情绪：一个交易员候选人的宏观笔记',cat:'宏观研究',date:'2026 · 06 · 12',rd:'约 18 分钟',
-     x:'宏观不是预测的游戏，而是识别主要矛盾的游戏。先确认数据口径，再区分事实与推断，最后写下会让我改变看法的反例——写下来，是为了让未来的自己可以审查。'},
-    {id:'a4',t:'一次坏判断 ≠ 我不行：复盘的基本功',cat:'复盘',date:'2026 · 05 · 28',rd:'约 11 分钟',
-     x:'只要「一次判断错误」与「我这个人不行」被绑定，反馈就会变得过于痛苦；而没有反馈，就没有修正。'},
-    {id:'a5',t:'自由不是保留所有选项',cat:'长期主义',date:'2026 · 05 · 09',rd:'约 9 分钟',
-     x:'真正的可塑性不是「什么都不选」，而是「选一条路，投入足够长时间，获得真实反馈，然后修正」。'},
-    {id:'a6',t:'我的每日仪表盘：让数据自己说话',cat:'工具方法论',date:'2026 · 04 · 20',rd:'约 8 分钟',
-     x:'目的不是预测，而是让每天收盘后，数据的结构自己浮现。'},
-    {id:'a7',t:'为什么把网站做成一座安静的园子',cat:'关于本站',date:'2026 · 04 · 01',rd:'约 7 分钟',
-     x:'不是作品集、不是 SaaS 落地页、不是新中式装饰——是一份可以回来居住的精神空间。'}
-  ];
-  var pool=STATIC.map(function(s){return {href:'article.html#'+s.id,title:s.t,cat:s.cat,
-    date:s.date,rd:s.rd,ts:ts(s.date),sleep:ts(s.date),x:s.x};});
+  var pool=[];
   window.__searchPool=pool;  /* 概念加载后由随记模块并入（引用同数组） */
   function userItem(id,a){
     var body=String(a.body||'').replace(/^---[\s\S]*?---/,'');
@@ -752,6 +696,8 @@ footer{border-top:1px solid var(--line);margin-top:60px}
     feat.querySelector('h2').textContent=f.title;
     feat.querySelector('.excerpt').textContent=f.x;
     var days=f.sleep?Math.floor((Date.now()-f.sleep)/864e5):0;
+    feat.style.display='';
+    feat.classList.add('in');
     feat.querySelector('.meta').innerHTML=esc(f.cat)+'<i>·</i>'+esc(f.date)
       +'<i>·</i>'+esc(f.rd)
       +(days>=30?'<i>·</i><span class="ago">已沉睡 '+days+' 天</span>':'');

@@ -1,5 +1,5 @@
 /* scripts/build-search-index.js · 生成全文检索索引
-   从 article.html 的 ARTICLES 字面量提取 8 篇静态文章全文 → search-index.json
+   从 article.html 的 ARTICLES 字面量提取静态文章全文 → search-index.json（0 篇时输出空索引）
    用户文章不入此索引（notes.html 运行时从 user-articles.json 实时并入）
    改了 article.html 的文章后必须重跑：node scripts/build-search-index.js
    CI 会用 git diff 检查索引是否过期。
@@ -11,12 +11,12 @@ const html=fs.readFileSync(path.join(root,'article.html'),'utf8');
 const aStart=html.indexOf('var ARTICLES={');
 const oStart=html.indexOf('var ORDER=');
 if(aStart<0||oStart<0||oStart<aStart){console.error('✗ article.html 中找不到 ARTICLES/ORDER');process.exit(1);}
-let objText=html.slice(aStart+'var ARTICLES='.length,oStart).replace(/;\s*$/,'');
+let objText=html.slice(aStart+'var ARTICLES='.length,oStart).replace(/;\s*$/,'').trim();
 const orderM=html.slice(oStart+'var ORDER='.length).match(/\[[^\]]*\]/);
 if(!orderM){console.error('✗ 解析 ORDER 失败');process.exit(1);}
 let ARTICLES,ORDER;
 try{
-  ARTICLES=eval('('+objText+')');
+  ARTICLES=objText?eval('('+objText+')'):{};
   ORDER=eval('('+orderM[0]+')');
 }catch(e){console.error('✗ ARTICLES 字面量解析失败:',e.message);process.exit(1);}
 
