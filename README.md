@@ -2,9 +2,9 @@
 
 线上：[evanyfm.github.io/digital-garden](https://evanyfm.github.io/digital-garden/)
 
-<p align="center">
-  <img src="assets/hero.svg" alt="小马的数字花园" width="840">
-</p>
+[![数字花园 · 观看演示](assets/demo/cover.webp)](assets/demo/demo.mp4)
+
+[▶ 观看演示 · 00:30 · MP4](assets/demo/demo.mp4)　检索「古典音乐」，打开文章，再切到夜间模式浏览研究与典籍。
 
 现代东方极简主义个人网站——克制、留白、长期主义。
 

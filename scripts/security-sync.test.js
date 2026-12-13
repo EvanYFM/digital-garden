@@ -9,3 +9,11 @@ test('public merge preserves other devices and tombstones',()=>{const c=runtime(
 test('409 retry uses new SHA and preserves newly remote article',async()=>{let gets=0,puts=0,last;const c=runtime(async(u,o)=>{if(o.method==='GET'){gets++;return {status:200,ok:true,json:async()=>({sha:'sha'+gets,content:Buffer.from(JSON.stringify({articles:[{id:'r'+gets,updated:1}]})).toString('base64')})};}puts++;last=JSON.parse(o.body);return puts===1?{status:409,ok:false}:{status:200,ok:true,json:async()=>({content:{sha:'done'},commit:{sha:'commit'}})};});await c.GD.pushPublic('user-articles.json',{articles:[{id:'mine',updated:2}]});assert.equal(last.sha,'sha2');assert.deepEqual(JSON.parse(Buffer.from(last.content,'base64').toString()).articles.map(x=>x.id),['mine','r2']);});
 test('stale device cannot replace newer remote; conflict preserved',()=>{const c=runtime();let m=c.GD.mergeNow({day:{text:'old',updated:1}},{day:{text:'new',updated:2,_baseUpdated:1}});assert.equal(m.day.text,'new');m=c.GD.mergeNow({day:{text:'local',updated:3,_baseUpdated:1}},{day:{text:'remote',updated:2,_baseUpdated:1}});assert.ok(m.day._conflicts.some(x=>x.text==='remote'));});
 test('local tombstone does not require storage side effect',()=>{assert.deepEqual(json(runtime().GD.mergeFragments({items:[],del:[1]},{items:[{t:1}],del:[]})),{items:[],del:[1]});});
+
+test('a successful HTTP response with empty write metadata is not a receipt', async () => {
+  const c = runtime(async (_, {method}) => method === 'GET'
+    ? {status: 404}
+    : {status: 200, ok: true, json: async () => ({commit: {}, content: {}})});
+  await assert.rejects(c.GD.sync('now.json', {}, local => local), /未确认/);
+  await assert.rejects(c.GD.pushPublic('user-articles.json', {articles: []}), /未确认/);
+});

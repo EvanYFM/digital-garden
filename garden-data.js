@@ -63,7 +63,8 @@ var GD=(function(){
       if(r.status===401)throw new Error('Token 无效或已过期');
       if(!r.ok)throw new Error('GitHub '+r.status);
       return r.json().then(function(j){
-        if(method==='PUT'&&(!j||!j.commit||!j.content))throw new Error('GitHub 未确认写入');
+        if(method==='PUT'&&(!j || !j.commit || typeof j.commit.sha !== 'string' || !j.commit.sha.trim() ||
+            !j.content || typeof j.content.sha !== 'string' || !j.content.sha.trim()))throw new Error('GitHub 未确认写入');
         return j;
       });
     });
