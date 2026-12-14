@@ -53,12 +53,29 @@ nav a:hover::after,nav a.cur::after{width:100%}
 /* 透明桥：消除链接与下拉之间的悬停空隙 */
 .nav-drop::before{content:"";position:absolute;top:-8px;left:0;right:0;height:8px}
 .nav-sec:hover .nav-drop,.nav-sec:focus-within .nav-drop{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
+/* Esc 关闭：:focus-within 仍匹配触发器，用 .esc 覆盖一次（下次 focusin/mouseenter 复位） */
+.nav-sec.esc .nav-drop{opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,4px)}
 .nav-drop a{display:block;padding:8px 22px;font-size:13px;letter-spacing:.16em;opacity:.85}
 .nav-drop a .en{font-size:9px;margin-left:8px}
 /* 朱砂呼吸点：呼应笔记页 now-strip 的入口语言 */
 .nav-drop .np{display:inline-block;width:6px;height:6px;border:1px solid var(--cinnabar);
   border-radius:50%;margin-right:9px;vertical-align:1px;transition:background .4s}
 .nav-drop a:hover .np{background:var(--cinnabar)}
+
+/* 移动端快速入口：≤960px 把两个下拉的条目平铺成一行（触屏无悬停，下拉在移动端隐藏） */
+.nav-sub{display:none}
+@media(max-width:960px){
+  body>header nav{flex-wrap:wrap}
+  body>header nav .nav-sub{display:flex;flex-basis:100%;flex-wrap:wrap;
+    gap:0 16px;margin-top:0;padding:0;line-height:1.3}
+  body>header nav .nav-sub a{font-size:10.5px;letter-spacing:.18em;color:var(--gray);white-space:nowrap;
+    padding:2px 0;opacity:.85}
+  body>header nav .nav-sub a:hover{color:var(--ink);opacity:1}
+  body>header nav .nav-sub a::after{display:none}
+  body>header nav .nav-sub .np{display:inline-block;width:5px;height:5px;border:1px solid var(--cinnabar);
+    border-radius:50%;margin-right:6px;vertical-align:1px;transition:background .4s}
+  body>header nav .nav-sub a:hover .np{background:var(--cinnabar)}
+}
 
 /* 太极日夜钮（与首页同一组件） */
 .taiji{width:24px;height:24px;border:none;background:transparent;cursor:pointer;
