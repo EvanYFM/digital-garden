@@ -2,7 +2,15 @@
 import {readFile,writeFile,readdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import assert from 'node:assert/strict';
-const {chromium}=await import(process.argv.slice(2).find(arg=>arg!=='--check') || 'playwright-core');
+let chromium;
+try {
+  ({chromium} = await import(process.argv.slice(2).find(arg => arg !== '--check') || 'playwright-core'));
+} catch {
+  console.error('✗ 缺少 playwright-core：重建典籍索引需要真实浏览器，属本地手动步骤。');
+  console.error('  npm i -D playwright-core && node scripts/build-classics.mjs [--check]');
+  console.error('  --check 只比对不写入；CI 已用 scripts/syntax-check.js 做无依赖的一致性检查。');
+  process.exit(1);
+}
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,headless:true});
 try {
   const tab=await browser.newPage();

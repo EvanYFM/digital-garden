@@ -2,7 +2,15 @@ import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {readFile, access} from 'node:fs/promises';
 import {resolve, extname, sep} from 'node:path';
-const {chromium}=await import(process.argv[2] || 'playwright-core');
+let chromium;
+try {
+  ({chromium} = await import(process.argv[2] || 'playwright-core'));
+} catch {
+  console.error('✗ 缺少 playwright-core：这是本地手动测试（需要真实浏览器），不进 CI。');
+  console.error('  安装后在站点根目录运行：npm i -D playwright-core && node scripts/test-classics.mjs');
+  console.error('  也可传入已安装的 ESM 入口：node scripts/test-classics.mjs <path/to/playwright-core/index.mjs>');
+  process.exit(1);
+}
 
 const root = resolve('.');
 const chrome = process.env.CHROME_PATH;

@@ -29,12 +29,13 @@
 ## 约定
 
 - **设计红线**：禁圆角卡片、禁阴影、禁渐变装饰；几何只用圆环/圆点/细线；朱砂色仅作印章式点缀（全站不超过七处）；东方元素隐喻化，不做显性太极与水墨装饰
-- **文章路由**：`article.html#a0`~`#a7` 锚点优先，`?id=` 为后备（锚点在 file:// 与静态服务下都可靠）
-- **文章数据**：集中在 `article.html` 顶部 `ARTICLES` 对象与 `ORDER` 数组，改文章只动这两处
+- **文章路由**：`article.html#u<时间戳>` 锚点优先（静态 `a0`~`a7` 已于 2026-12-10 按小马要求删除），`?id=` 为后备（锚点在 file:// 与静态服务下都可靠）；分节链接为 `?id=u…` + `#sN`，目录点击只改 hash，不丢文章身份
+- **文章数据**：全部为用户文章，正文在 `user-articles.json`，经写作台 `write.html` 发布；`article.html` 的 `ARTICLES`/`ORDER` 自 2026-12-10 起为空，**新增文章不要写进这里**
 - **数据同步**：本地 localStorage 优先，无 Token 时纯本地不报错；`now.json`（按日期）/ `fragments.json`（按时间戳）
 - **私密边界**：此刻页有 6 位密码门（前端锁，可被绕过）；真正的安全由私有仓库 + Token 保证；复盘页「每日此刻」区块仅在有 Token 的设备显示
 - **BGM**：全站（含观 jing.html）统一引 `bgm.js`，同一首 `assets/bgm.mp3`、同一播放状态；进站静音、点 ♪ 才播、站内换页接续；不设任何页面专属音乐或独立控件
 - **观页语录**：`jing.html` 的 `QUOTES` 现 87 条，70 条带篇章解读链接。左上角「典籍汇总」指向 `classics/index.html`。有对应解读的 `lk` 使用 `?view=interpretation#篇章序号`。增删语录后同步中文计数注释（`scripts/syntax-check.js` 会校验）。新增五套清言与心学内容为已完成选段，书目和阅读页均须注明范围。
+- **典籍工具链**：`classics/library-index.js` 由 `scripts/build-classics.mjs` 生成，索引的是 `classics/*.html` 的原文/解读段落；重建需要 `playwright-core`（真实浏览器），**仅本地手动、不进 CI**，缺依赖时脚本会打印安装指令。`scripts/syntax-check.js` 已加入无依赖的等价守门：索引键必须与典籍页一一对应，增删页面后忘了重建会挂红。`scripts/test-classics.mjs` 同为本地手动测试。
 - 中文内容一律 UTF-8；改完用 `node -e` 或浏览器核对脚本语法
 
 ## 当前状态与下一步
