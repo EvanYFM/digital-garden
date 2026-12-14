@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23b3402a'/%3E%3Ctext x='12' y='17.5' font-family='serif' font-size='14' font-weight='700' fill='%23f6f4ee' text-anchor='middle'%3E%E9%A9%AC%3C/text%3E%3C/svg%3E">
-<meta name="description" content="项目——宏观交易工作台、投研全景（期货研究 + A 股行业轮动）。让数据自己说话。">
+<meta name="description" content="项目——观澜（六变量宏观研究）、投研全景（期货席位 + A 股轮动 + 美股美债）。让数据自己说话。">
 <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141412" media="(prefers-color-scheme: dark)">
 <script>(function(){try{var t=localStorage.getItem("theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
@@ -116,10 +116,17 @@ p1, p2, p3{scroll-margin-top:120px}
       <a href="notes.html">思考<span class="en">NOTES</span></a>
       <div class="nav-drop">
         <a href="now.html" title="作者的私人区块，进入需密码"><span class="np"></span>此刻<span class="en">NOW</span></a>
+        <a href="write.html">写作台<span class="en">WRITE</span></a>
       </div>
     </div>
     <a href="research.html">研究<span class="en">RESEARCH</span></a>
-    <a class="cur" href="projects.html">项目<span class="en">PROJECTS</span></a>
+    <div class="nav-sec">
+      <a class="cur" href="projects.html">项目<span class="en">PROJECTS</span></a>
+      <div class="nav-drop">
+        <a href="https://evanyfm.github.io/macro-workstation-site/" target="_blank" rel="noopener">观澜<span class="en">MACRO</span></a>
+        <a href="https://evanyfm.github.io/futures-workstation/" target="_blank" rel="noopener">全景投研<span class="en">PANORAMA</span></a>
+      </div>
+    </div>
     <a href="review.html">复盘<span class="en">REVIEW</span></a>
     <a href="about.html">关于<span class="en">ABOUT</span></a>
     </nav>
@@ -139,7 +146,7 @@ p1, p2, p3{scroll-margin-top:120px}
 <main>
   <!-- 侧边目录 · 章节快跳 -->
   <nav class="toc" aria-label="页面章节">
-    <a href="#p1"><span>交易工作台</span><i></i></a>
+    <a href="#p1"><span>观澜</span><i></i></a>
     <a href="#p2"><span>投研全景</span><i></i></a>
     </nav>
   <div class="page-head">
@@ -156,16 +163,17 @@ p1, p2, p3{scroll-margin-top:120px}
   <div class="proj rv" id="p1">
     <span class="pno">一</span>
     <div>
-      <h3>宏观交易工作台</h3>
-      <span class="pen">Six-Variable Macro Workbench</span>
+      <h3>观澜</h3>
+      <span class="pen">Guanlan · Six-Variable Macro Research</span>
       <p class="pdesc">
-        以增长、通胀、货币政策、财政供给、流动性杠杆、全球美元<b>六个状态变量</b>组织每日宏观判断。
-        每个指标只保留一个分析归属；变量冲突单独成区，不把单一数据直接翻译成方向。
-        市场结果层只保留权益与商品，每个标的附「机会 / 反证」的交易观察。
+        以增长、通胀、货币政策、财政供给、流动性杠杆、全球美元<b>六个状态变量</b>组织的跨资产宏观研究。
+        指标按流动性、信用传导、资产定价三层排列，中国宏观与实体增长作确认层并列读；
+        每个指标只保留一个分析归属，变量冲突单独成区，不把单一数据直接翻译成方向。
+        市场结果层只保留权益与商品，每个标的附「机会 / 反证」。<b>每周日全量更新</b>，逐项标注新鲜、陈旧与缺失。
       </p>
       <div class="pmeta">
-        <span>数据：FRED · Treasury · Cboe · Futu · ICE 等</span>
-        <span>静态页面 · 每日快照</span>
+        <span>数据：FRED · U.S. Treasury · BLS · 克利夫兰联储 · Yahoo Finance 等</span>
+        <span>静态页面 · 每周快照</span>
       </div>
     </div>
     <div class="status">
@@ -181,13 +189,14 @@ p1, p2, p3{scroll-margin-top:120px}
       <h3>投研全景</h3>
       <span class="pen">Panoramic Investment Research</span>
       <p class="pdesc">
-        以<b>全景视角</b>组织的投研工作台：期货端跟踪内资、外资、"家人"三方持仓与保证金流向，
+        以<b>全景视角</b>组织的投研工作台：期货端跟踪内资、外资、「家人」三方持仓与保证金流向，
         以三方强共振、资金潮汐、席位贡献组织盘面；快照按披露日独立固化，旧来源不冒充当日事实。
-        A 股端并入<b>行业轮动仪表盘</b>：申万一级行业热力、中信五大风格指数、北向资金与市场风格评价——
-        不为预测，只让数据自己说话。决策链路完整：快照 → 人工确认 → 交易日志 → 退出结果 → 五日归因。
+        A 股端并入<b>行业轮动仪表盘</b>：申万一级行业热力、中信五大风格指数、北向资金与市场风格评价。
+        美股美债端独立成站：每日快照、宏观研判与跨市场联动。判断最终落在交易日志——复盘卡按判断、
+        时机、仓位、工具、执行<b>五类归因</b>，配策略规则卡与月度检视。不为预测，只让数据自己说话。
       </p>
       <div class="pmeta">
-        <span>期货研究 · A 股轮动 · 历史回看 · 决策与交易</span>
+        <span>期货研究 · A 股轮动 · 美股美债 · 历史回看 · 决策与交易</span>
         <span>非投资建议</span>
       </div>
     </div>
@@ -197,7 +206,7 @@ p1, p2, p3{scroll-margin-top:120px}
     </div>
   </div>
 
-  <p class="tail rv d3"><b>注</b>　两个工作台均已部署上线；A 股行业轮动仪表盘已并入投研全景。方法论在「研究」与「思考」栏目中展开。</p>
+  <p class="tail rv d3"><b>注</b>　两个工作台均已部署上线；A 股行业轮动与美股美债子站已并入投研全景。方法论在「研究」与「思考」栏目中展开。</p>
 </main>
 
 <footer>
