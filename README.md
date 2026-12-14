@@ -24,7 +24,7 @@
 | `review.html` | 复盘：循环示意 + 决策与交易（链接至期货工作站）+ 每日此刻索引（私密区块，仅本人设备可见）+ 复盘记录（无序号 · 时间流 · 排序 · 分页） |
 | `about.html` | 关于：一份持续修订的个人操作系统 |
 | `jing.html` | 观：体验区，静止时字才会来，有链接的语录打开对应篇章解读 |
-| `classics/index.html` | 典籍汇总：按类浏览17部典籍。《菜根谭》《围炉夜话》《幽梦影》均提供全文解读和夹注选读入口 |
+| `classics/index.html` | 典籍汇总：按类浏览17部典籍，支持原文、注解、解读检索，问题对读、续读和收藏批注。《菜根谭》《围炉夜话》《幽梦影》均提供全文解读和夹注选读入口 |
 | `now.html` | 此刻：每日记录（状态三联 + 今日唯一重点 + 生活/投资/思考随感，旧版问题字段仅历史数据可见），跨设备同步 + 密码锁（私密页） |
 | `garden-data.js` | 共享数据层：本地优先 + 私有仓库同步（pull/sync/合并，409 重试） |
 
@@ -82,3 +82,18 @@
 “重发已发布内容”只恢复既有发布快照，不发布草稿或新的草稿修订。删除采用墓碑，远端文章按ID合并。此刻记录按版本合并，冲突副本显示在页面并随JSON备份导出。
 
 运行与权限配置见 [operations](docs/operations.md)。同一 github.io 域名下的项目共享浏览器存储安全边界；前端密码锁不提供加密。
+
+## 典籍阅读
+
+从 `classics/index.html` 进入。选取同一段内的文字再点「收藏 / 批注」，或轻点段落后收藏整段。阅读记录和批注保存在当前浏览器的本站存储中，不上传、不同步。清除站点数据会同时清除记录。请通过 HTTP 服务访问，直接双击本地文件时浏览器可能隔离各页存储。
+
+读本与索引共用 `classics/passages.js`。更改典籍正文、标注或结构后，在站点根目录用 Node、Playwright Core 和 Chrome 运行以下命令。设置 `CHROME_PATH` 为 Chrome 可执行文件路径。若 Playwright Core 安装在仓库外，可在脚本名后传入其 index.mjs 文件 URL。
+
+```sh
+node scripts/build-classics.mjs
+node scripts/build-classics.mjs --check
+node scripts/test-classics.mjs
+node scripts/syntax-check.js
+```
+
+索引只含公开读本，首次检索或对读时加载。定位使用章节或条目锚点与段落序号，修改段落顺序后应复核旧链接和收藏。问题选句在 `classics/library.js` 的 subjects 中维护。

@@ -347,4 +347,4 @@ function show(value){const n=Number(value);current=Number.isFinite(n)?Math.max(0
 pick.addEventListener('change',()=>show(pick.value));prev.addEventListener('click',()=>show(current-1));next.addEventListener('click',()=>show(current+1));addEventListener('hashchange',()=>show(Number(location.hash.slice(1))-1));addEventListener('keydown',event=>{if(['INPUT','SELECT','TEXTAREA'].includes(event.target.tagName))return;if(event.key==='ArrowLeft'){event.preventDefault();show(current-1)}if(event.key==='ArrowRight'){event.preventDefault();show(current+1)}});show(Number(location.hash.slice(1))-1);
 </script>
 <script src="open-interpretation.js" defer></script>
-</body></html>
+<script src="passages.js" defer></script><script src="library.js" defer></script></body></html>
