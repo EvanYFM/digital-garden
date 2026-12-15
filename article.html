@@ -447,6 +447,9 @@ html[data-theme="dark"] .src-block{background:#232320}
         <svg class="i-exp" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
         <svg class="i-com" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
       </button>
+      <button class="rbtn" id="pdfBtn" type="button" title="导出 PDF：打印成文件保存，可直接转发（不发送网页链接）" aria-label="导出 PDF">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg>
+      </button>
     </div>
     <article class="article" id="articleBox"></article>
     <nav class="pn" id="pnBox"></nav>
@@ -512,6 +515,10 @@ html[data-theme="dark"] .src-block{background:#232320}
   if(rw)rw.addEventListener('click',function(){
     applyW(document.documentElement.classList.contains('rw-wide')?'mid':'full');
   });
+  /* 导出 PDF：走浏览器打印（window.print），版式全部由 @media print 承担；
+     不引任何依赖，不发送链接。打印动作由系统对话框完成「另存为 PDF」。 */
+  var pdfB=document.getElementById('pdfBtn');
+  if(pdfB)pdfB.addEventListener('click',function(){window.print();});
   var savedW='mid';
   try{savedW=localStorage.getItem(KEY_W)||'mid';}catch(e){}
   applyW(savedW==='full'?'full':'mid');
@@ -706,6 +713,7 @@ function renderUser(id,a){
   if(own){
     html+='<div class="uacts rv"><a href="write.html#'+id+'">✎ 编辑此文</a><i></i>'
       +'<button id="delArt" type="button">删除</button><i></i>'
+      +'<button id="pdfArt" type="button" title="导出 PDF：打印成文件保存，可直接转发">导出 PDF</button><i></i>'
       +'<a href="write.html">写作台 →</a><i></i>'
       +'<button class="utop" type="button" title="回到顶部" aria-label="回到页面顶部"></button></div>';
   }
@@ -739,6 +747,8 @@ function renderUser(id,a){
   reveal();
   jumpToSection();
   /* 删除：墓碑标记（tombstone）随同步传播，渲染层一律跳过 */
+  var pdfArt=document.getElementById('pdfArt');
+  if(pdfArt)pdfArt.addEventListener('click',function(){window.print();});
   var del=document.getElementById('delArt');
   if(del)del.addEventListener('click',function(){
     if(!confirm('删除《'+(a.title||'无题')+'》？草稿将同时从云端移除。'))return;

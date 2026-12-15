@@ -36,6 +36,7 @@
 - **BGM**：全站（含观 jing.html）统一引 `bgm.js`，同一首 `assets/bgm.mp3`、同一播放状态；进站静音、点 ♪ 才播、站内换页接续；不设任何页面专属音乐或独立控件
 - **观页语录**：`jing.html` 的 `QUOTES` 现 87 条，70 条带篇章解读链接。左上角「典籍汇总」指向 `classics/index.html`。有对应解读的 `lk` 使用 `?view=interpretation#篇章序号`。增删语录后同步中文计数注释（`scripts/syntax-check.js` 会校验）。新增五套清言与心学内容为已完成选段，书目和阅读页均须注明范围。
 - **典籍工具链**：`classics/library-index.js` 由 `scripts/build-classics.mjs` 生成，索引的是 `classics/*.html` 的原文/解读段落；重建需要 `playwright-core`（真实浏览器），**仅本地手动、不进 CI**，缺依赖时脚本会打印安装指令。`scripts/syntax-check.js` 已加入无依赖的等价守门：索引键必须与典籍页一一对应，增删页面后忘了重建会挂红。`scripts/test-classics.mjs` 同为本地手动测试。
+- **分享方式（2026-12-15 定）**：文章只提供「导出 PDF」——走 `window.print()`，版式由 `@media print` 承担（纸白/墨色、A4、`beforeprint` 注入页眉标题）。入口两处：桌面 `readctl` 的 `#pdfBtn`（打印机图标）、本人文章篇末操作条 `#pdfArt`（手机端）。不做长截图（需引入依赖且 fixed/边注会失真）、不做单文件 HTML 导出、不生成分享链接。
 - 中文内容一律 UTF-8；改完用 `node -e` 或浏览器核对脚本语法
 
 ## 当前状态与下一步
