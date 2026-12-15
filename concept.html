@@ -230,7 +230,7 @@ footer{border-top:1px solid var(--line);margin-top:70px}
 (function(){
   var view=document.getElementById('view'),hintEl=document.getElementById('cHint'),
       searchIn=document.getElementById('cSearch');
-  var all={},rels={},cands={},editing=null,own=false;
+  var all={},rels={},cands={},editing=null,own=false,artsMap={};
 
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   function fmtT(ts){var d=new Date(Number(ts));if(isNaN(d))return '';
@@ -244,9 +244,8 @@ footer{border-top:1px solid var(--line);margin-top:70px}
   function refsOf(c){
     var names=[c.name].concat(c.aliases||[]).map(function(n){return String(n).trim();}).filter(Boolean);
     var out=[];
-    /* 用户文章 */
-    var arts={};
-    try{arts=JSON.parse(localStorage.getItem('userArticles')||'{}');}catch(e){}
+    /* 用户文章：artsMap 由 GD.loadUserArticles 合并本机草稿与公开快照（2026-12-15） */
+    var arts=artsMap||{};
     Object.keys(arts).forEach(function(id){
       var a=arts[id];if(a.deleted||!a.body)return;
       var body=String(a.body);
@@ -281,7 +280,7 @@ footer{border-top:1px solid var(--line);margin-top:70px}
         if(n&&!known[n]&&!names[n])names[n]={name:n,from:where};
       }
     }
-    var arts={};try{arts=JSON.parse(localStorage.getItem('userArticles')||'{}');}catch(e){}
+    var arts=artsMap||{};
     Object.keys(arts).forEach(function(id){
       var a=arts[id];if(!a.deleted&&a.body)scan(a.body,a.title||'文章');
     });
@@ -290,6 +289,7 @@ footer{border-top:1px solid var(--line);margin-top:70px}
     return Object.keys(names).map(function(k){return names[k];});
   }
   function renderPending(){
+    if(!own)return ''; /* 待建清单只对作者有意义；读者端不显示 */
     var pend=pendingNames();
     if(!pend.length)return '';
     return '<div class="pending"><h4>待建 · <b>'+pend.length+'</b> 个文中提及的概念</h4>'
@@ -661,6 +661,10 @@ footer{border-top:1px solid var(--line);margin-top:70px}
     MD.setConcepts(GD.conceptsArray(all));
     render();
   });
+  /* 文章数据：合并本机草稿与公开 user-articles.json，供「被引用 / 待建」反查 */
+  if(typeof GD.loadUserArticles==='function'){
+    GD.loadUserArticles(function(m){artsMap=m||{};render();});
+  }
   if(GD.hasToken())syncCands();
 })();
 </script>
