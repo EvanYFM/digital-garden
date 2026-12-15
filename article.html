@@ -81,7 +81,7 @@
 .layout.no-toc ~ .toc-restore{display:inline-flex}
 .toc-restore:hover{color:var(--ink);border-color:var(--ink)}
 .toc-restore .sq{width:7px;height:7px;border:1px solid currentColor;border-radius:50%}
-@media (max-width:960px){.toc-restore{display:none!important}}
+@media screen and (max-width:960px){.toc-restore{display:none!important}}
 /* 手机目录按钮：桌面隐藏（≤960px 的开屏规则里启用） */
 .toc-mob{display:none}
 
@@ -139,7 +139,7 @@ html.imm .readctl{top:28px}
 #immBtn .i-com{display:none}
 html.imm #immBtn .i-exp{display:none}
 html.imm #immBtn .i-com{display:block}
-@media (max-width:960px){.readctl{display:none}}
+@media screen and (max-width:960px){.readctl{display:none}}
 @media print{.readctl{display:none!important}}
 
 /* ---------- 正文 ---------- */
@@ -157,7 +157,7 @@ html.imm #immBtn .i-com{display:block}
   border-bottom:1px solid var(--line);margin-bottom:72px;
 }
 .art-meta span+i, .art-meta i{font-style:normal;color:var(--cinnabar);margin:0 12px}
-@media(max-width:760px){
+@media screen and (max-width:760px){
   .art-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
   .art-meta i{display:none}
 }
@@ -297,9 +297,16 @@ a.seed .t:hover{color:var(--ink)}
     --paper:#fdfcf8;--paper-soft:#f7f5ef;--ink:#1a1a1a;--charcoal:#1a1a1a;
     --gray:#4a4a44;--line:#ddd;--cinnabar:#b3402a;
   }
-  @page{size:A4;margin:20mm 16mm 18mm;
-    @bottom-right{content:counter(page) " / " counter(pages);font-size:8pt;font-family:serif}}
-  body{background:#fdfcf8!important;color:#1a1a1a;padding-top:8mm;padding-bottom:8mm}
+  /* 2026-12-15：页眉页脚改由 @page 页边距盒承担。
+     原因：position:fixed 在打印时每页都从内容区顶部重新定位，会压住正文首行/末行
+     （实测 19 页中 9 页重叠）；页边距盒位于内容区之外，天然不重叠。 */
+  @page{size:A4;margin:24mm 16mm 22mm;
+    @top-left{content:"小马 · 数字花园";font-family:"Noto Serif SC","Songti SC",serif;font-size:9pt;
+      letter-spacing:.24em;color:#1a1a1a;vertical-align:bottom;padding-bottom:6pt}
+    @top-right{content:var(--runhead,"");font-family:"Noto Serif SC","Songti SC",serif;font-size:9pt;
+      letter-spacing:.24em;color:#1a1a1a;vertical-align:bottom;padding-bottom:6pt;text-align:right}
+    @bottom-right{content:counter(page) " / " counter(pages);font-size:8pt;font-family:serif;color:#4a4a44}}
+  body{background:#fdfcf8!important;color:#1a1a1a;padding-top:0;padding-bottom:0}
   .rv{opacity:1!important;transform:none!important}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   header,.toc,.uacts,.pn,.toc-back{display:none!important}
@@ -313,14 +320,8 @@ a.seed .t:hover{color:var(--ink)}
   .pull,.sidenote,.endmark,.seeds{break-inside:avoid}
   .sidenote .sn-body{display:block!important;position:static;opacity:1;transform:none;
     pointer-events:auto;border-left:2px solid #b3402a;background:none;padding:2px 0 2px 14px}
-  .print-head{display:flex;position:fixed;top:0;left:0;right:0;z-index:5;
-    justify-content:space-between;align-items:baseline;
-    font-family:var(--serif);font-size:9pt;letter-spacing:.24em;color:#1a1a1a;
-    border-bottom:.5pt solid #ddd;padding-bottom:4pt}
-  .print-foot{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:5;
-    align-items:center;gap:12pt;font-size:9pt;color:#4a4a44}
-  .print-foot .ln{flex:1;height:.5pt;background:#ddd}
-  .print-foot .sq{width:7pt;height:7pt;border:1pt solid #b3402a;border-radius:50%}
+  /* 旧的 fixed 页眉页脚不再参与打印（HTML 保留节点，屏幕下本就是 display:none） */
+  .print-head,.print-foot{display:none!important}
 }
 
 footer{border-top:1px solid var(--line)}
@@ -334,7 +335,7 @@ footer{border-top:1px solid var(--line)}
 .rv.in{opacity:1;transform:none}
 .d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
 
-@media (max-width:960px){
+@media screen and (max-width:960px){
   /* minmax(0,1fr)：防表格/图的最小内容宽把整条栅格拉出屏外（手机横向溢出修复） */
   .layout{grid-template-columns:minmax(0,1fr);gap:0}
   .toc{display:none}
@@ -355,7 +356,7 @@ footer{border-top:1px solid var(--line)}
   .toc.mopen .toc-inner{position:static}
   .toc.mopen::before{display:none}
 }
-@media (max-width:760px){
+@media screen and (max-width:760px){
   header{padding:20px 22px}
   nav{gap:16px}
   nav a .en{display:none}
@@ -910,7 +911,11 @@ try{  /* #u 路由：USER 未到位前 getId() 兜底返回 a0，会先渲染成
 window.addEventListener('beforeprint',function(){
   var h=document.querySelector('.article h1');
   var t=document.getElementById('printTitle');
-  if(h&&t)t.textContent=h.textContent.trim();
+  if(!h)return;
+  var title=h.textContent.trim();
+  if(t)t.textContent=title;
+  /* 页眉右侧标题：@page margin box 读 CSS 变量（content 需带引号的字符串） */
+  document.documentElement.style.setProperty('--runhead','"'+title.replace(/["\\]/g,'')+'"');
 });
 </script>
 <script src="bgm.js"></script>
