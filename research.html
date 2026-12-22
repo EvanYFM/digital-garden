@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23b3402a'/%3E%3Ctext x='12' y='17.5' font-family='serif' font-size='14' font-weight='700' fill='%23f6f4ee' text-anchor='middle'%3E%E9%A9%AC%3C/text%3E%3C/svg%3E">
-<meta name="description" content="研究——AI 作为杠杆、投资多品种配置，以及一套七层的个人认知体系：自下而上奠基，向上生长，向下修正。框架先于观点。">
+<meta name="description" content="研究——AI 作为杠杆，交易作为实践，以及一套七层的个人认知体系：自下而上奠基，向上生长，向下修正。框架先于观点。">
 <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141412" media="(prefers-color-scheme: dark)">
 <script>(function(){try{var t=localStorage.getItem("theme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
@@ -26,7 +26,7 @@ main{max-width:1080px;margin:0 auto;padding:0 48px}
 .page-head .en-title{font-size:12px;letter-spacing:.44em;color:var(--gray);
   text-transform:uppercase;margin-top:22px}
 .page-head .lede{margin-top:48px;font-family:var(--serif);font-size:15px;line-height:2.4;
-  color:var(--charcoal);letter-spacing:.1em;max-width:36em;
+  color:var(--charcoal);letter-spacing:.1em;
   padding-left:28px;border-left:1px solid var(--line-strong)}
 
 /* 研究准则 */
@@ -44,7 +44,7 @@ main{max-width:1080px;margin:0 auto;padding:0 48px}
 .line-head h2{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:.16em}
 .line-head .en{font-size:10px;letter-spacing:.3em;color:var(--gray);text-transform:uppercase}
 .line-head .ln{flex:1;height:1px;background:var(--line)}
-.line-intro{font-size:14px;line-height:2.3;color:var(--charcoal);max-width:44em;margin-bottom:48px}
+.line-intro{font-size:14px;line-height:2.3;color:var(--charcoal);margin-bottom:0}
 .line-intro b{font-weight:500;color:var(--ink)}
 /* 变量环列 */
 .vars{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
@@ -57,12 +57,18 @@ main{max-width:1080px;margin:0 auto;padding:0 48px}
 .var h5{font-family:var(--serif);font-size:16px;font-weight:600;letter-spacing:.08em;margin-bottom:4px}
 .var .ven{font-size:9.5px;letter-spacing:.24em;color:var(--gray);text-transform:uppercase}
 .var p{margin-top:14px;font-size:12px;line-height:2;color:var(--gray)}
-/* 关键词条 */
-.tags{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line)}
-.tags span{padding:16px 26px;font-size:12.5px;letter-spacing:.1em;color:var(--charcoal);
-  border-right:1px solid var(--line);transition:background .5s}
-.tags span:last-child{border-right:none}
-.tags span:hover{background:var(--paper-soft)}
+/* 个人交易哲学：一句位置声明 + 四条底层原则 */
+.philo{padding:88px 0;border-top:1px solid var(--line)}
+.philo-quote{margin:0 0 36px;font-family:var(--serif);font-size:clamp(18px,2.2vw,22px);
+  font-weight:600;line-height:2;letter-spacing:.08em;color:var(--ink);
+  padding-left:28px;border-left:1px solid var(--cinnabar)}
+.philo-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--line)}
+.philo-list li{padding:24px 28px 0;border-left:1px solid var(--line)}
+.philo-list li:first-child{border-left:none;padding-left:0}
+.philo-list .pn{display:block;font-family:var(--serif);font-size:13px;
+  color:var(--cinnabar);margin-bottom:12px}
+.philo-list p{font-size:12.5px;line-height:2.1;color:var(--charcoal);letter-spacing:.04em}
 
 /* 概念库入口 */
 .kclink{display:flex;align-items:baseline;gap:6px;font-family:var(--serif);font-size:14px;
@@ -143,6 +149,10 @@ footer{border-top:1px solid var(--line);margin-top:60px}
 
 @media (max-width:900px){
   .principles{grid-template-columns:1fr 1fr;gap:32px 0}
+  .philo-list{grid-template-columns:1fr 1fr}
+  .philo-list li{padding:22px 24px 0}
+  .philo-list li:nth-child(odd){border-left:none;padding-left:0}
+  .philo-list li:nth-child(n+3){margin-top:22px;border-top:1px solid var(--line);padding-top:22px}
   .vars{grid-template-columns:1fr 1fr}
   .var:nth-child(3n+1),.var:nth-child(3n+2){border-right:none}
   .var:nth-child(odd){border-right:1px solid var(--line)}
@@ -157,6 +167,11 @@ footer{border-top:1px solid var(--line);margin-top:60px}
   main{padding:0 22px}
   .principles,.vars{grid-template-columns:1fr}
   .pr{border-left:none;padding-left:0}
+  .philo{padding:64px 0}
+  .philo-list{grid-template-columns:1fr}
+  .philo-list li{padding:18px 0 0;border-left:none}
+  .philo-list li:nth-child(n+3){margin-top:0;border-top:none;padding-top:18px}
+  .philo-list li+li{border-top:1px solid var(--line)}
   .var{border-right:none!important;border-bottom:1px solid var(--line)!important}
   .var:last-child{border-bottom:none!important}
   .ifw{padding-left:28px}
@@ -188,7 +203,7 @@ footer{border-top:1px solid var(--line);margin-top:60px}
 .toc a.on{color:var(--ink)}
 .toc a.on i{background:var(--cinnabar);border-color:var(--cinnabar);transform:scale(1.25)}
 @media (max-width:1239px){.toc{display:none}}
-#principles,#line-ai,#line-inv,#iframework{scroll-margin-top:120px}
+#principles,#line-ai,#line-inv,#philosophy,#iframework{scroll-margin-top:120px}
 </style>
 </head>
 <body>
@@ -242,6 +257,7 @@ footer{border-top:1px solid var(--line);margin-top:60px}
     <a href="#principles"><span>研究准则</span><i></i></a>
     <a href="#line-ai"><span>主线 · AI</span><i></i></a>
     <a href="#line-inv"><span>主线 · 投资</span><i></i></a>
+    <a href="#philosophy"><span>交易哲学</span><i></i></a>
     <a href="#iframework"><span>认知体系</span><i></i></a>
     </nav>
   <div class="page-head">
@@ -283,15 +299,13 @@ footer{border-top:1px solid var(--line);margin-top:60px}
       <span class="ln"></span>
     </div>
     <p class="line-intro rv">
-      把 AI 当作<b>思考结构的外化</b>，用在三处：写作与办公——从笔记到成稿，
-      让结构先于文字；探索自我——与 AI 对话是照镜子，把模糊的感觉逼成清晰的问题；
-      小工具、网站、APP——想到什么就做出来用。没有假设的人从 AI 那里得到答案，
-      有假设的人得到验证。本站与两个研究工作台，都是这条主线的实验品。
+      AI 是<b>杠杆</b>，不是判断的替代者。它目前主要落在三处：研究与数据——
+      观澜与投研全景的采集、计算、发布与日常运维，尽量交给可重复的流程；
+      写作与整理——从零散记录到成稿，再到概念与双链，把想法外化成可以修订的形状；
+      执行与复盘——用 Agent 维护代码、生成周报、核对错误，把省下的时间还给阅读、思考与交易。
+      给 AI 的每一次任务，都是对自己假设的一次书写：没有假设的人得到答案，有假设的人得到验证。
+      本站、写作台与两个工作台，都是这条主线仍在进行的实验品。
     </p>
-    <div class="tags rv d1">
-      <span>写作办公</span><span>探索自我</span><span>小工具</span>
-      <span>网站 / APP</span><span>Agent 工作流</span><span>技能沉淀</span>
-    </div>
   </section>
 
   <!-- 主线二：投资 -->
@@ -299,17 +313,32 @@ footer{border-top:1px solid var(--line);margin-top:60px}
     <div class="line-head rv">
       <span class="line-num">二</span>
       <h2>投资</h2>
-      <span class="en">Investing — Instruments</span>
+      <span class="en">Investing — Practice</span>
       <span class="ln"></span>
     </div>
     <p class="line-intro rv">
-      资产不设限：<b>股票、股指、期货期权、债券、银行理财</b>——按风险与流动性分层配置，
-      不被单一品种或单一框架定义。判断工具内置于每一次具体决策，不在此陈列；
-      待品种次级页成形时，再逐层展开。
+      投资的主战场是<b>期货与期权</b>——贵金属、黑色与能化为主；股票、股指、债券、银行理财
+      作为资产类别保留，不与主战场平均用力。研究不追求覆盖更多品种，而是把每一次决策放回同一套流程：
+      宏观判断、结构识别、仓位与风控、执行，最后用复盘卡按判断、时机、仓位、工具、执行五类归因。
+      仓位一栏为空即视为观察，不把分析包装成持仓；先想清楚错了怎么退出，再想对了能赚多少。
+      策略与参数留在工作台里迭代，不在此陈列。
     </p>
-    <div class="tags rv d1">
-      <span>股票</span><span>股指</span><span>期货期权</span><span>债券</span><span>银行理财</span>
+  </section>
+
+  <!-- 个人交易哲学：交易的位置 + 四条底层原则 -->
+  <section class="philo" id="philosophy">
+    <div class="line-head rv">
+      <h2>个人交易哲学</h2>
+      <span class="en">Trading Philosophy</span>
+      <span class="ln"></span>
     </div>
+    <blockquote class="philo-quote rv">交易是我实现自由的一种方式，<br>而不是证明自身价值的唯一方式。</blockquote>
+    <ol class="philo-list rv d1">
+      <li><span class="pn">一</span><p>接受不确定性，拒绝失控的风险。</p></li>
+      <li><span class="pn">二</span><p>尊重客观证据，而非维护主观观点。</p></li>
+      <li><span class="pn">三</span><p>评价决策过程，而非单次交易结果。</p></li>
+      <li><span class="pn">四</span><p>追求长期成长，而非证明当下的自己。</p></li>
+    </ol>
   </section>
 
   <!-- 个人认知体系 v2.0：七层，自下而上奠基、向上生长、向下修正 -->

@@ -26,11 +26,11 @@ main{max-width:1080px;margin:0 auto;padding:0 48px}
 .page-head .en-title{font-size:12px;letter-spacing:.44em;color:var(--gray);
   text-transform:uppercase;margin-top:22px}
 .page-head .lede{margin-top:48px;font-family:var(--serif);font-size:15px;line-height:2.4;
-  color:var(--charcoal);letter-spacing:.1em;max-width:36em;
+  color:var(--charcoal);letter-spacing:.1em;
   padding-left:28px;border-left:1px solid var(--line-strong)}
 
 /* 项目条目：编辑式大条目 */
-.proj{display:grid;grid-template-columns:80px 1fr 200px;gap:40px;
+.proj{display:grid;grid-template-columns:80px minmax(0,1fr);gap:40px;
   padding:72px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);
   position:relative}
 .proj .pno{font-family:var(--serif);font-size:clamp(22px,2.6vw,30px);font-weight:600;
@@ -41,12 +41,12 @@ main{max-width:1080px;margin:0 auto;padding:0 48px}
 .proj:hover h3{transform:translateX(10px)}
 .proj .pen{font-size:10px;letter-spacing:.3em;color:var(--gray);text-transform:uppercase;
   display:block;margin-bottom:26px}
-.proj .pdesc{font-size:13.5px;line-height:2.3;color:var(--charcoal);max-width:46em;margin-bottom:26px}
+.proj .pdesc{font-size:13.5px;line-height:2.3;color:var(--charcoal);margin-bottom:26px}
 .proj .pdesc b{font-weight:500;color:var(--ink)}
 .pmeta{display:flex;flex-wrap:wrap;gap:0;font-size:11px;color:var(--gray);letter-spacing:.14em}
 .pmeta span{padding-right:22px;margin-right:22px;border-right:1px solid var(--line)}
 .pmeta span:last-child{border-right:none}
-.proj .status{text-align:right;padding-top:8px}
+.proj .status{position:absolute;top:80px;right:0;width:200px;text-align:right}
 .proj .status .dot{display:inline-block;width:7px;height:7px;border-radius:50%;
   background:var(--cinnabar);margin-right:10px;vertical-align:1px}
 .proj .status .st{font-size:11px;letter-spacing:.2em;color:var(--charcoal)}
@@ -79,7 +79,7 @@ footer{border-top:1px solid var(--line)}
   nav a .en{display:none}
   main{padding:0 22px}
   .proj{grid-template-columns:1fr;gap:16px}
-  .proj .status{text-align:left}
+  .proj .status{position:static;width:auto;text-align:left;margin-top:4px}
 }
 
 /* 尊重系统「减少动态效果」设置：动效停，内容全显 */
