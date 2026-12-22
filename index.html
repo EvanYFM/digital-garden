@@ -115,7 +115,7 @@ html[data-theme="dark"] .taiji .disc{transform:rotate(180deg)}
 }
 .hero-kicker{
   font-size:11px;letter-spacing:.24em;color:var(--charcoal);
-  text-transform:uppercase;margin-bottom:30px;
+  text-transform:uppercase;margin-bottom:28px;
 }
 /* 封面唯一图形：一环一点，点循周行 —— 时间、周期、不息 */
 .mark{width:64px;height:64px;margin-bottom:28px}
@@ -134,7 +134,7 @@ html[data-theme="dark"] .taiji .disc{transform:rotate(180deg)}
 .hero h1{
   font-family:'Zhuque Hero',var(--serif);font-weight:400;
   font-size:40px;letter-spacing:.18em;text-indent:.18em;
-  margin-bottom:24px;
+  margin-bottom:28px;
 }
 .hero .statement{
   font-family:'Zhuque Hero',var(--serif);font-size:17px;line-height:2;
@@ -145,8 +145,18 @@ html[data-theme="dark"] .taiji .disc{transform:rotate(180deg)}
   /* 居中不依赖 transform：.rv 揭示动画会覆盖 transform（translateY），
      此前 translateX(-50%) 被同优先级后置的 .rv 规则顶掉导致按钮右偏 */
   position:absolute;bottom:20px;left:0;right:0;margin:0 auto;width:max-content;
+  display:flex;flex-direction:column;align-items:center;
   color:var(--ink);text-decoration:none;font-size:13px;letter-spacing:.12em;
 }
+/* 入口提示：1px 竖线 + 空心小圆（替代箭头字符，与全站点/环/细线一致）；hover 填朱砂 */
+.hint-mark{position:relative;display:block;width:1px;height:18px;margin-top:10px;
+  background:var(--line-strong);transition:background .4s var(--ease)}
+.hint-mark::after{content:"";position:absolute;left:50%;bottom:-3px;width:5px;height:5px;
+  border:1px solid var(--ink);border-radius:50%;background:var(--paper);
+  transform:translateX(-50%);transition:border-color .4s var(--ease),background .4s var(--ease)}
+.scroll-hint:hover .hint-mark,.scroll-hint:focus-visible .hint-mark{background:var(--cinnabar)}
+.scroll-hint:hover .hint-mark::after,.scroll-hint:focus-visible .hint-mark::after{
+  border-color:var(--cinnabar);background:var(--cinnabar)}
 
 /* ---------- 通用版式 ---------- */
 main{max-width:1120px;margin:0 auto;padding:0 48px;scroll-margin-top:128px}
@@ -313,7 +323,7 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 
 <!-- 第一屏 · 封面 -->
 <section class="hero" style="border-top:none">
-  <p class="hero-kicker rv">A Quiet Space for Long-Term Thinking</p>
+  <p class="hero-kicker rv">NOTES · RESEARCH · REVIEW</p>
 
   <!-- 一环一点，点循周行：时间、周期、不息 -->
   <svg class="mark rv d1" viewBox="0 0 96 96" aria-hidden="true">
@@ -327,13 +337,9 @@ footer{border-top:1px solid var(--line);margin-top:40px}
   </svg>
 
   <h1 class="rv d2">向内扎根，向外生长</h1>
-  <p class="statement rv d2">
-    <em>Vitality</em> 活力 · <em>Curiosity</em> 好奇 · <em>Exploration</em> 探索 · <em>Freedom</em> 自由<br>
-    交易是路径，不是终点——不把自由推迟到财富自由之后。<br>
-    这里记录思考的过程，而非结论的陈列。
-  </p>
+  <p class="statement rv d2">记录交易、研究与自我观察，如何彼此校正。</p>
 
-  <a class="scroll-hint rv d3" href="#selected-notes">阅读精选思考 ↓</a>
+  <a class="scroll-hint rv d3" href="#selected-notes">阅读精选思考<span class="hint-mark" aria-hidden="true"></span></a>
 </section>
 
 <main id="selected-notes">

@@ -28,6 +28,7 @@
 
 ## 约定
 
+- **首页 Hero 字体**：`index.html` 的 h1 与 `.statement` 用自托管 `fonts/zhuque-hero.woff2`（朱雀仿宋 v0.212，OFL，pyftsubset 子集，现 27 字形，只含 Hero 实际汉字，无拉丁）；改 Hero 中文文案必须用 `pyftsubset <源ttf> --text-file=… --flavor=woff2` 重打子集，否则缺字会回退 Noto Serif 导致同句混排；许可文本 `fonts/Zhuque-OFL.txt`
 - **设计红线**：禁圆角卡片、禁阴影、禁渐变装饰；几何只用圆环/圆点/细线；朱砂色仅作印章式点缀（全站不超过七处）；东方元素隐喻化，不做显性太极与水墨装饰
 - **文章路由**：`article.html#u<时间戳>` 锚点优先（静态 `a0`~`a7` 已于 2026-12-10 按小马要求删除），`?id=` 为后备（锚点在 file:// 与静态服务下都可靠）；分节链接为 `?id=u…` + `#sN`，目录点击只改 hash，不丢文章身份
 - **文章数据**：全部为用户文章，正文在 `user-articles.json`，经写作台 `write.html` 发布；`article.html` 的 `ARTICLES`/`ORDER` 自 2026-12-10 起为空，**新增文章不要写进这里**
