@@ -1,0 +1,8 @@
+body{margin:0;background:var(--paper);color:var(--ink)}
+main{width:min(690px,100% - 44px);margin:36px auto 100px;font:19px/1.95 var(--serif)}
+header{margin:54px 0 30px}h1{font-size:clamp(26px,6vw,40px);margin:6px 0;line-height:1.5}h2{font-size:21px;margin:30px 0 8px}header h2{margin:0;font-weight:400}
+a,small,footer,h3{color:var(--charcoal);font:14px/1.9 var(--sans);text-underline-offset:4px}
+h3,footer{border-top:1px solid var(--line);padding-top:18px}
+.original{font:22px/1.6 Georgia,serif;margin:12px 0}
+.annotation{color:var(--charcoal);border-left:1px solid var(--line-strong);padding-left:18px}
+p{margin:0 0 18px}footer{margin:42px 0 22px}nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}

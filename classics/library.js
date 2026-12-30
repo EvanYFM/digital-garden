@@ -10,7 +10,7 @@ const file=location.pathname.split('/').pop();
 const names={
  'daodejing':'道德经','daodejing-wangbi':'道德经 · 王弼全注','zhouyi':'周易','zhuangzi':'庄子','liezi':'列子','huainanzi':'淮南子',
  'xinjing':'心经','jingangjing':'金刚经','liuzutanjing':'六祖坛经','qingjingjing':'太上清静经','ganyingpian':'太上感应篇','huangtingjing':'黄庭经','durenjing':'度人经',
- 'caigentan-full':'菜根谭','caigentan':'菜根谭 · 夹注','weiluyehua-full':'围炉夜话','weiluyehua':'围炉夜话 · 夹注','youmengying-full':'幽梦影','youmengying':'幽梦影 · 夹注','chuanxilu-full':'传习录','chuanxilu':'传习录 · 首条夹注','zuigutangjiansao':'醉古堂剑扫 / 小窗幽记'
+ 'caigentan-full':'菜根谭','caigentan':'菜根谭 · 夹注','weiluyehua-full':'围炉夜话','weiluyehua':'围炉夜话 · 夹注','youmengying-full':'幽梦影','youmengying':'幽梦影 · 夹注','james-habit':'心理学原理','aristotle-akrasia':'尼各马可伦理学','chuanxilu-full':'传习录','chuanxilu':'传习录 · 首条夹注','zuigutangjiansao':'醉古堂剑扫 / 小窗幽记'
 };
 const title=f=>names[f.replace(/\.html$/,'')];
 const make=(tag,text,cls)=>{
@@ -78,6 +78,7 @@ function saveDialog(row,done){
   dialog.showModal();
 }
 const subjects=[
+ ['为什么明知会后悔，还是照做？','睡前又点开手机时，你还记得早睡的理由吗？徐爱问能说出道理算不算知，詹姆斯让你找到最早可以改变的动作，亚里士多德追问哪条判断当时在起作用。回忆最近一次破例，写下动手前那一秒你注意到的东西。',['chuanxilu-full','知而不行，只是未知'],['james-habit','抓住最早能行动的机会'],['aristotle-akrasia','眼前这个是甜的']],
  ['如何面对不确定性？','九三写一天之内的戒惕，塞上失马的故事却把判断拉长到几年。哪些风险今天就要应对，哪些结果可以暂缓定性？',['zhouyi','君子终日乾乾'],['huainanzi','近塞上之人'],['liezi','杞国有人忧']],
  ['如何减少对自我的执著？','庄子把“我”与功名并列。《金刚经》把问题放在帮助他人的当下。做完一件好事，还需要谁来证明自己是好人？',['zhuangzi','至人无己'],['jingangjing','若菩萨有我相'],['xinjing','以无所得故']],
  ['为什么知道却做不到？','老子用听道后的行动区分听者，《菜根谭》追问讲学者自己的实践。徐爱用能讲孝道却做不到的人质疑知行合一。读阳明的回应，再选一条常说的道理，今天有什么行为能让人看出你信它？',['daodejing','勤而行之'],['caigentan-full','讲学不尚躬行'],['chuanxilu-full','知而不行，只是未知']],
@@ -133,7 +134,7 @@ function catalogue(){
       d.append(make('summary',question),meta(guide));
       for(const [slug,quote] of sources){
         const file=slug+'.html';
-        const hit=books[file].find(r=>r[3]==='原文'&&r[4].includes(quote));
+        const hit=books[file].find(r=>r[3]===(['james-habit','aristotle-akrasia'].includes(slug)?'注解':'原文')&&r[4].includes(quote));
         if(!hit)throw Error(quote);
         const [id,n,label,,text]=hit;
         const row={file,id,n,label};

@@ -45,15 +45,16 @@ const click=async text=>page.getByText(text,{exact:true}).first().click()
 const overflow=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),page.url())
 await go('index.html')
 await overflow()
-await click('问题对读');await page.locator('#library summary').first().click()
+await click('问题对读');await click('为什么明知会后悔，还是照做？')
+assert.equal(await page.locator('#library details[open] a').count(),3)
 const links=await page.locator('#library details a').evaluateAll(as=>as.map(a=>a.href))
-assert.equal(links.length,19)
+assert.equal(links.length,22)
 const books=await page.evaluate(()=>Object.entries(window.classicIndex).map(([f,rs])=>{
  const rows=rs.filter(r=>r[3]==='原文')
  const [id,n,label,kind,text]=rows[Math.floor(rows.length/2)]
  return [f+'?p='+n+'&find='+encodeURIComponent(text.slice(0,8))+'#'+id,text.slice(0,8)]
 }))
-assert.equal(books.length,22)
+assert.equal(books.length,24)
 for(const [url,t] of [...books,...links.map(url=>[url.split('/classics/')[1],new URL(url).searchParams.get('find')])]){
  await go(url);await overflow()
  const info=await page.evaluate(()=>{const r=CSS.highlights.get('lib-hit')?.values().next().value;return [[...(CSS.highlights.get('lib-hit')||[])].join('').replace(/\s/g,''),r?.getBoundingClientRect().top,document.querySelector('.toolbar')?.getBoundingClientRect().bottom||0]})
