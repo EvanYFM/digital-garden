@@ -10,7 +10,7 @@ const file=location.pathname.split('/').pop();
 const names={
  'daodejing':'道德经','daodejing-wangbi':'道德经 · 王弼全注','zhouyi':'周易','zhuangzi':'庄子','liezi':'列子','huainanzi':'淮南子',
  'xinjing':'心经','jingangjing':'金刚经','liuzutanjing':'六祖坛经','qingjingjing':'太上清静经','ganyingpian':'太上感应篇','huangtingjing':'黄庭经','durenjing':'度人经',
- 'caigentan-full':'菜根谭','caigentan':'菜根谭 · 夹注','weiluyehua-full':'围炉夜话','weiluyehua':'围炉夜话 · 夹注','youmengying-full':'幽梦影','youmengying':'幽梦影 · 夹注','chuanxilu':'传习录','zuigutangjiansao':'醉古堂剑扫 / 小窗幽记'
+ 'caigentan-full':'菜根谭','caigentan':'菜根谭 · 夹注','weiluyehua-full':'围炉夜话','weiluyehua':'围炉夜话 · 夹注','youmengying-full':'幽梦影','youmengying':'幽梦影 · 夹注','chuanxilu-full':'传习录','chuanxilu':'传习录 · 首条夹注','zuigutangjiansao':'醉古堂剑扫 / 小窗幽记'
 };
 const title=f=>names[f.replace(/\.html$/,'')];
 const make=(tag,text,cls)=>{
@@ -80,7 +80,7 @@ function saveDialog(row,done){
 const subjects=[
  ['如何面对不确定性？','九三写一天之内的戒惕，塞上失马的故事却把判断拉长到几年。哪些风险今天就要应对，哪些结果可以暂缓定性？',['zhouyi','君子终日乾乾'],['huainanzi','近塞上之人'],['liezi','杞国有人忧']],
  ['如何减少对自我的执著？','庄子把“我”与功名并列。《金刚经》把问题放在帮助他人的当下。做完一件好事，还需要谁来证明自己是好人？',['zhuangzi','至人无己'],['jingangjing','若菩萨有我相'],['xinjing','以无所得故']],
- ['为什么知道却做不到？','老子用听道后的行动区分听者，《菜根谭》追问讲学者自己的实践。选一条常说的道理，今天有什么行为能让人看出你信它？',['daodejing','勤而行之'],['caigentan-full','讲学不尚躬行']],
+ ['为什么知道却做不到？','老子用听道后的行动区分听者，《菜根谭》追问讲学者自己的实践。徐爱用能讲孝道却做不到的人质疑知行合一。读阳明的回应，再选一条常说的道理，今天有什么行为能让人看出你信它？',['daodejing','勤而行之'],['caigentan-full','讲学不尚躬行'],['chuanxilu-full','知而不行，只是未知']],
  ['如何处理得失与成败？','祸福可能互相转化，宠辱也会牵动心绪。把结果可能怎样变化，和自己当下如何回应，分开来看。',['daodejing','祸兮福之所倚'],['huainanzi','马无故亡而入胡'],['caigentan-full','宠辱不惊']],
  ['如何发现先入之见？','庄子说人容易拿成见作老师。徐爱质疑“亲民”的读法，王阳明又逐字回应。读两段时，试着替自己不赞同的读法找一条依据。',['zhuangzi','随其成心'],['chuanxilu','在亲民']],
  ['怎样面对别人的过失？','《围炉夜话》谈给人改过的机会，《菜根谭》谈自己退一步的分寸。面对反复失信的人，哪一句能帮你把握边界？',['weiluyehua-full','圣人不责人无过'],['caigentan-full','人情反复']],
@@ -152,7 +152,7 @@ function catalogue(){
     }
     const count=meta(results.length?results.length+' 处匹配 · '+new Set(results.map(r=>r.file)).size+' 份读本':'没有找到匹配段落，试试缩短关键词。');
     count.setAttribute('role','status');panel.append(count);
-    if(!results.length && !scope.value && ['知行','知行合一'].includes(q)){
+    if(!scope.value && ['知行','知行合一'].includes(q)){
       const related=subjects.find(([question])=>question==='为什么知道却做不到？');
       if(related)panel.append(button('相关对读 · '+related[0],async()=>{
         input.value='';
